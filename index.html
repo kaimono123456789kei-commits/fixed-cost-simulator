@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>固定費・サブスク年間コスト診断</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif; max-width: 680px; margin: 32px auto; padding: 0 16px; background: #f8fafc; color: #0f172a; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
+    h1 { font-size: 20px; margin: 0 0 8px 0; }
+    p { font-size: 14px; color: #475569; margin: 0 0 16px 0; }
+    label { display: block; font-size: 14px; font-weight: 700; margin-top: 14px; }
+    input { width: 100%; padding: 12px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+    button { width: 100%; margin-top: 20px; padding: 14px; background: #0284c7; color: #fff; border: 0; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; }
+    button:hover { background: #0369a1; }
+    .result { margin-top: 20px; padding: 16px; background: #f0f9ff; border-left: 4px solid #0284c7; border-radius: 6px; font-size: 18px; font-weight: 800; color: #0369a1; }
+    .sub-stat { margin-top: 6px; font-size: 14px; font-weight: 600; color: #0f172a; }
+    .advice-box { margin-top: 16px; padding: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
+    .advice-title { font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 8px 0; }
+    .advice-list { margin: 0; padding-left: 20px; font-size: 14px; color: #334155; line-height: 1.65; }
+    .guide-section { margin-top: 24px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+    .guide-section h2 { font-size: 17px; margin: 0 0 10px 0; color: #0f172a; }
+    .guide-section h3 { font-size: 15px; margin: 16px 0 6px 0; color: #0369a1; }
+    .guide-section p, .guide-section li { font-size: 14px; color: #334155; line-height: 1.7; }
+    .guide-section ul { margin: 6px 0 0 0; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>固定費・サブスク年間コスト診断</h1>
+    <p>毎月の固定費と削減目安を入力すると、年間削減額とおすすめの活用プランを計算します。</p>
+    <label for="monthly">現在の月額合計（円）</label>
+    <input id="monthly" type="number" value="15000" />
+    <label for="after">見直し後の想定月額（円）</label>
+    <input id="after" type="number" value="9000" />
+    <button type="button" onclick="calc()">シミュレーションする</button>
+    <div class="result" id="out">
+      <div>年間削減額：72,000円</div>
+      <div class="sub-stat">月額削減：6,000円 ／ 5年間で約360,000円の余裕が生まれます</div>
+    </div>
+    <div class="advice-box">
+      <div class="advice-title">浮いたお金の活用提案</div>
+      <ul class="advice-list" id="adviceList">
+        <li><strong>毎月6,000円の積立活用：</strong>年間72,000円のうち、36,000円を投資・自己投資に、36,000円を生活防衛資金や予備費に分ける配分がおすすめです。</li>
+        <li><strong>長期の積み上げ効果：</strong>同じ見直しを5年間続けると、元本ベースで約360,000円の差になります。</li>
+        <li><strong>まずは「使っていないサブスク」1〜2件から：</strong>通信プランや動画・AIツールなど、直近1ヶ月使わなかったものから見直しましょう。</li>
+      </ul>
+    </div>
+    <article class="guide-section">
+      <h2>固定費・サブスク見直しの解説</h2>
+      <p>固定費は一度見直しが完了すると、その後は手間をかけずに毎月の支出が減り続ける「効果が最も大きい家計改善ポイント」です。</p>
+      <h3>1. 見直しを進めやすい3つのチェック視点</h3>
+      <ul>
+        <li><strong>利用頻度の棚卸し：</strong>「いつか使うかも」と残しているサービスは、まず1ヶ月停止して困るか試すのがおすすめです。</li>
+        <li><strong>プランの適正化：</strong>ギガ容量や上位プランを契約したままになっていないか確認し、実際の利用量に合ったプランへ切り替えます。</li>
+        <li><strong>重複サービスの整理：</strong>似た機能を持つサービスを複数契約している場合、メインで使う1つに絞るだけでも削減効果が出やすくなります。</li>
+      </ul>
+      <h3>2. 削減できたお金をムダにしないコツ</h3>
+      <p>口座残高が増えた分をなんとなく普段の買い物に使ってしまうと効果が薄れます。見直しと同時に、浮いた月額分を自動振替や積立設定に回すルールを作ると成果を確実に残せます。</p>
+    </article>
+  </div>
+  <script>
+    function calc() {
+      const m = Math.max(0, Number(document.getElementById('monthly').value) || 0);
+      const a = Math.max(0, Number(document.getElementById('after').value) || 0);
+      const diffMonth = m - a;
+      const diffYear = diffMonth * 12;
+      const diffFiveYear = diffYear * 5;
+      const outEl = document.getElementById('out');
+      const adviceListEl = document.getElementById('adviceList');
+      if (diffMonth > 0) {
+        outEl.innerHTML = '<div>年間削減額：' + diffYear.toLocaleString() + '円</div><div class="sub-stat">月額削減：' + diffMonth.toLocaleString() + '円 ／ 5年間で約' + diffFiveYear.toLocaleString() + '円の余裕が生まれます</div>';
+        const half = Math.round(diffYear * 0.5);
+        adviceListEl.innerHTML = '<li><strong>毎月' + diffMonth.toLocaleString() + '円の積立活用：</strong>年間' + diffYear.toLocaleString() + '円のうち、例えば' + half.toLocaleString() + '円を投資・自己投資に、' + (diffYear - half).toLocaleString() + '円を予備費に分ける配分がおすすめです。</li><li><strong>長期の積み上げ効果：</strong>同じ見直しを5年間続けると、元本ベースで約' + diffFiveYear.toLocaleString() + '円の差になります。</li><li><strong>次のステップ：</strong>解約・プラン変更しやすい固定費から着手し、浮いた分を自動積立に設定しましょう。</li>';
+      } else if (diffMonth === 0) {
+        outEl.innerHTML = '<div>年間削減額：0円</div><div class="sub-stat">現在月額（' + m.toLocaleString() + '円）と見直し後月額が同額です</div>';
+        adviceListEl.innerHTML = '<li><strong>別項目の見直し：</strong>現在の固定費が適正水準か、別の支出項目に削減余地がないか確認してみましょう。</li><li><strong>年払い割引の活用：</strong>年払いプランへ切り替えることで実質割引を受けられるケースがあります。</li>';
+      } else {
+        const incYear = Math.abs(diffYear);
+        const incMonth = Math.abs(diffMonth);
+        outEl.innerHTML = '<div>年間増加額：+' + incYear.toLocaleString() + '円</div><div class="sub-stat">見直し後の方が月額' + incMonth.toLocaleString() + '円高くなる試算です</div>';
+        adviceListEl.innerHTML = '<li><strong>費用対効果（ROI）の確認：</strong>月額+' + incMonth.toLocaleString() + '円（年間+' + incYear.toLocaleString() + '円）に見合う時短効果や満足度が得られるか確認しましょう。</li><li><strong>お試し期間の活用：</strong>新しいツールやプランはまず無料期間や短期間で効果を検証するのが安心です。</li>';
+      }
+    }
+  </script>
+</body>
+</html>
