@@ -211,76 +211,12 @@
         <li><strong>Q. 年払いと月払いはどちらがお得？：</strong>1年以上確実に使うサービスは年払い割引（実質1〜2ヶ月分お得）が有利ですが、まずは月払いで利用頻度を確認してから切り替えると失敗しにくくなります。</li>
       </ul>
     </article>
-<section class="promo-card"><span class="promo-badge">通信費見直しのチェック候補</span><h2 class="promo-title">ネット回�線ぬ月ま・た勰約期間も花直はしませんか？</h2><p>毌月の固定財の中でも大きな剳合を區めるインターネット回�線は、現在の月また料金も契約期間の縛りを確랪7�g�
-/���G���.Þnӎ��_���7����G�����
-+���g�����؁�������ɽ��������ȵ�Ʌ���񄁡ɕ������輽�ไ๹�н��н�����ᵅ���	Ydح�I=d��M!��i5 ��ɕ�􉹽�����܈�񥵜���ɑ������ݥ�Ѡ����������������������+���3�
-/�$���Ɍ�����輽����й�๹�н��н�������������������șݥ����ș�����ę�����������������������������Ĉ���񥵜���ɑ������ݥ�Ѡ�Ĉ��������Ĉ��Ɍ�����輽����ܹ�๹�м�������ᵅ���	Ydح�I=d��M!��i5 �������𽑥���؁�������ɽ�����є����r�ZÚ��ǎ����
-ώ
-��#�������?��#����
-K�S��뢺7�?���W��𽑥���͕�ѥ��
-
-    <footer class="site-footer">
-      <p>※本ツールの試算結果は入力値に基づく簡易的な目安であり、実際の契約内容・料金・還元条件とは異なる場合があります。最新かつ正確な情報は各サービス公式サイトをご確認ください。</p>
-      <p>運営：固定費・暮らしの節約シミュレーター 編集部</p>
-      <p>当サイトはアフィリエイトプログラム（A8.net等）に参加しており、適格販売により収入を得る場合があります。また、アクセス解析のためにCookieを使用することがあります。</p>
-    </footer>
+    </article>
+    <section class="promo-card" aria-label="Internet review"><span class="promo-badge">OTEGARU HIKARI</span><h2 class="promo-title">Internet Monthly Cost Check</h2><p>Reviewing your home internet plan and contract terms is one of the easiest ways to lower fixed monthly costs.</p><div class="promo-banner-wrap"><a href="https://px.a8.net/svt/ejp?a8mat=4BGVY6+C9ROEY+4SHG+5ZMCH" rel="nofollow"><img border="0" width="300" height="250" alt="Otegaru Hikari" src="https://www24.a8.net/svt/bgt?aid=261128382742&wid=002&eno=01&mid=s00000022354001006000&mc=1"></a><img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BGVY6+C9ROEY+4SHG+5ZMCH" alt=""></div><div class="promo-note">Check the official page for latest plan details and terms.</div></section>
   </div>
   <script>
-    function applyPreset(monthlyVal, afterVal) {
-      try {
-        document.getElementById('monthly').value = monthlyVal;
-        document.getElementById('after').value = afterVal;
-        calc();
-      } catch (err) {
-        console.error('プリセット適用エラー:', err);
-      }
-    }
-
-    function calc() {
-      try {
-        const m = Math.max(0, Number(document.getElementById('monthly').value) || 0);
-        const a = Math.max(0, Number(document.getElementById('after').value) || 0);
-        const diffMonth = m - a;
-        const diffYear = diffMonth * 12;
-        const diffFiveYear = diffYear * 5;
-
-        const outEl = document.getElementById('out');
-        const adviceListEl = document.getElementById('adviceList');
-
-        if (diffMonth > 0) {
-          outEl.innerHTML =
-            '<div>年間削減額：' + diffYear.toLocaleString() + '円</div>' +
-            '<div class="sub-stat">月額削減：' + diffMonth.toLocaleString() + '円 ／ 5年間で約' + diffFiveYear.toLocaleString() + '円の余裕が生まれます</div>';
-
-          const halfYearInvest = Math.round(diffYear * 0.5);
-          const halfYearReserve = diffYear - halfYearInvest;
-          adviceListEl.innerHTML =
-            '<li><strong>毎月' + diffMonth.toLocaleString() + '円の積立活用：</strong>年間' + diffYear.toLocaleString() + '円のうち、例えば' + halfYearInvest.toLocaleString() + '円を投資・自己投資に、' + halfYearReserve.toLocaleString() + '円を生活防衛資金や旅行・予備費に分ける配分がおすすめです。</li>' +
-            '<li><strong>長期の積み上げ効果：</strong>同じ見直しを5年間続けると、元本ベースで約' + diffFiveYear.toLocaleString() + '円の差になります。</li>' +
-            '<li><strong>次のステップ：</strong>まずは解約・プラン変更しやすい固定費から着手し、浮いた分を自動積立に設定しましょう。</li>';
-        } else if (diffMonth === 0) {
-          outEl.innerHTML =
-            '<div>年間削減額：0円</div>' +
-            '<div class="sub-stat">現在月額（' + m.toLocaleString() + '円）と見直し後月額が同額です</div>';
-
-          adviceListEl.innerHTML =
-            '<li><strong>現状維持または別項目の見直し：</strong>現在の固定費が適正水準か、別の支出項目に削減余地がないか確認してみましょう。</li>' +
-            '<li><strong>年払い割引の活用：</strong>月額が変わらない場合でも、年払いプランへ切り替えることで実質割引を受けられるケースがあります。</li>';
-        } else {
-          const increaseYear = Math.abs(diffYear);
-          const increaseMonth = Math.abs(diffMonth);
-          outEl.innerHTML =
-            '<div>年間増加額：+' + increaseYear.toLocaleString() + '円</div>' +
-            '<div class="sub-stat">見直し後の方が月額' + increaseMonth.toLocaleString() + '円高くなる試算です</div>';
-
-          adviceListEl.innerHTML =
-            '<li><strong>費用対効果（ROI）の確認：</strong>月額+' + increaseMonth.toLocaleString() + '円（年間+' + increaseYear.toLocaleString() + '円）のコストに見合う時短効果・収入アップ・満足度が得られるかを確認しましょう。</li>' +
-            '<li><strong>お試し期間を活用：</strong>新しいツールやプランを導入する場合は、まず無料期間や短期間で効果を検証するのが安心です。</li>';
-        }
-      } catch (err) {
-        console.error('計算エラー:', err);
-      }
-    }
+    function applyPreset(monthlyVal, afterVal){try{document.getElementById("monthly").value=monthlyVal;document.getElementById("after").value=afterVal;calc()}catch(err){console.error(err)}}
+    function calc(){try{const m=Math.max(0,Number(document.getElementById("monthly").value)||0);const a=Math.max(0,Number(document.getElementById("after").value)||0);const diffMonth=m-a;const diffYear=diffMonth*12;const diffFiveYear=diffYear*5;const outEl=document.getElementById("out");const adviceListEl=document.getElementById("adviceList");if(diffMonth>0){outEl.innerHTML="<div>Annual Savings: "+diffYear.toLocaleString()+" yen</div><div class=\"sub-stat\">Monthly: "+diffMonth.toLocaleString()+" yen / 5-yr: "+diffFiveYear.toLocaleString()+" yen</div>";const halfYearInvest=Math.round(diffYear*0.5);const halfYearReserve=diffYear-halfYearInvest;adviceListEl.innerHTML="<li><strong>Monthly "+diffMonth.toLocaleString()+" yen:</strong> "+halfYearInvest.toLocaleString()+" yen invest, "+halfYearReserve.toLocaleString()+" yen reserve.</li><li><strong>5-year total:</strong> "+diffFiveYear.toLocaleString()+" yen.</li>"}else if(diffMonth===0){outEl.innerHTML="<div>Annual Savings: 0 yen</div><div class=\"sub-stat\">Same monthly amount</div>"}else{const increaseYear=Math.abs(diffYear);const increaseMonth=Math.abs(diffMonth);outEl.innerHTML="<div>Annual Increase: +"+increaseYear.toLocaleString()+" yen</div><div class=\"sub-stat\">+"+increaseMonth.toLocaleString()+" yen/mo</div>"}}catch(err){console.error(err)}}
   </script>
 </body>
 </html>
