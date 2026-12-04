@@ -294,3 +294,65 @@ button.main-btn:active,
 #root .hero * {
   color: var(--nm-text) !important;
 }
+
+/* =========================================================
+   Detail Page (/detail/) Direct Visual Unification v4
+   ========================================================= */
+#root,
+#root > div,
+#root main,
+#root section,
+#root article {
+  background-color: transparent !important;
+}
+
+/* Soften dark green / gradient banners inside /detail/ */
+#root [style*="background"],
+#root [class*="bg-green"],
+#root [class*="bg-emerald"],
+#root [class*="bg-teal"],
+#root [class*="from-emerald"],
+#root [class*="from-green"] {
+  background-image: none !important;
+}
+
+#root header,
+#root [class*="hero"],
+#root [class*="banner"] {
+  background: var(--nm-surface) !important;
+  background-color: var(--nm-surface) !important;
+  color: var(--nm-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-left: 6px solid var(--nm-accent) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--nm-shadow-out) !important;
+}
+
+#root header h1,
+#root header h2,
+#root header p,
+#root header span,
+#root [class*="hero"] h1,
+#root [class*="hero"] h2,
+#root [class*="hero"] p,
+#root [class*="hero"] span {
+  color: var(--nm-text) !important;
+}
+
+/* Item cards & containers in /detail/ */
+#root form > div,
+#root main > div,
+#root section > div {
+  border-radius: 20px !important;
+}
+
+#root input[type="number"],
+#root input[type="text"],
+#root select,
+#root textarea {
+  background-color: var(--nm-bg) !important;
+  color: var(--nm-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--nm-shadow-in) !important;
+}
