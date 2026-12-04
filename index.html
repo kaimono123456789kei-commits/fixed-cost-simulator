@@ -162,11 +162,12 @@
     <h1>固定費・サブスク年間コスト診断</h1>
     <p>毎月の固定費と削減目安を入力すると、年間削減額とおすすめの活用プランを計算します。</p>
 
-    <div class="preset-label">プリセットから選ぶ（ワンタップで入力＋計算）</div>
+    <div class="preset-label">暮らし方・テーマ別プリセット（ワンタップで試算）</div>
     <div class="preset-group">
-      <button type="button" class="preset-btn" onclick="applyPreset(15000, 9000)">サブスク見直し（1.5万→9千円）</button>
-      <button type="button" class="preset-btn" onclick="applyPreset(28000, 16000)">通信＋動画＋ジム（2.8万→1.6万）</button>
-      <button type="button" class="preset-btn" onclick="applyPreset(8500, 3000)">AI＆クラウド整理（8.5千円→3千円）</button>
+      <button type="button" class="preset-btn" onclick="applyPreset(22000, 13500)">ひとり暮らし目安（2.2万→1.35万）</button>
+      <button type="button" class="preset-btn" onclick="applyPreset(38000, 24000)">2人暮らし目安（3.8万→2.4万）</button>
+      <button type="button" class="preset-btn" onclick="applyPreset(55000, 36000)">ファミリー目安（5.5万→3.6万）</button>
+      <button type="button" class="preset-btn" onclick="applyPreset(15000, 9000)">サブスク整理（1.5万→9千円）</button>
       <button type="button" class="preset-btn" onclick="applyPreset(12000, 4500)">格安SIM乗り換え（1.2万→4.5千円）</button>
     </div>
     <label for="monthly">現在の月額合計（円）</label>
@@ -191,7 +192,7 @@
       </ul>
     </div>
 
-    <style>.dl{margin-top:18px;padding:16px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px}.dl a{display:inline-block;margin-top:8px;padding:9px 14px;background:#059669;color:#fff;text-decoration:none;font-size:13px;font-weight:700;border-radius:8px}</style><div class="dl"><strong>項目別・詳細分析はこちら</strong><p style="margin:6px 0 0;font-size:13px;color:#065f46">スマホ・保険・光熱費など7項目で細かく試算したい方へ</p><a href="./detail/" target="_blank" rel="noopener">固定費削減シミュレーターを開く →</a></div><article class="guide-section">
+    <style>.dl{margin-top:18px;padding:16px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px}.dl a{display:inline-block;margin-top:10px;padding:10px 16px;background:#059669;color:#fff;text-decoration:none;font-size:13px;font-weight:700;border-radius:8px}</style><div class="dl"><strong id="nextStepTitle">次のステップ：あなたの家計で一番削れる項目を特定する</strong><p id="nextStepDesc" style="margin:6px 0 0;font-size:13px;color:#065f46">スマホ・光回線・保険・光熱費など7項目に分けて、どこから見直すと一番効果が高いか試算できます。</p><a href="./detail/">7項目別の詳細シミュレーターで診断する →</a></div><article class="guide-section">
       <h2>固定費・サブスク見直しの解説</h2>
       <p>固定費は一度見直しが完了すると、その後は手間をかけずに毎月の支出が減り続ける「効果が最も大きい家計改善ポイント」です。特にサブスクリプションや通信費は、少額でも積み重なると年間数万円〜十数万円の差になります。</p>
 
@@ -217,7 +218,7 @@
   </div>
   <script>
     function applyPreset(monthlyVal, afterVal){try{document.getElementById("monthly").value=monthlyVal;document.getElementById("after").value=afterVal;calc()}catch(err){console.error(err)}}
-    function calc(){try{const m=Math.max(0,Number(document.getElementById("monthly").value)||0);const a=Math.max(0,Number(document.getElementById("after").value)||0);const diffMonth=m-a;const diffYear=diffMonth*12;const diffFiveYear=diffYear*5;const outEl=document.getElementById("out");const adviceListEl=document.getElementById("adviceList");if(diffMonth>0){outEl.innerHTML="<div>年間削減額："+diffYear.toLocaleString()+"円</div><div class=\"sub-stat\">月額削減："+diffMonth.toLocaleString()+"円 ／ 5年間約"+diffFiveYear.toLocaleString()+"円</div>";const halfYearInvest=Math.round(diffYear*0.5);const halfYearReserve=diffYear-halfYearInvest;adviceListEl.innerHTML="<li><strong>月額"+diffMonth.toLocaleString()+"円:</strong> "+halfYearInvest.toLocaleString()+"円を投資・自己投資に、"+halfYearReserve.toLocaleString()+"円を生活防衛資金や予備費に分けるのがおすすめです。</li><li><strong>5年間累計：</strong> "+diffFiveYear.toLocaleString()+"円.</li>"}else if(diffMonth===0){outEl.innerHTML="<div>年間削減額：0円</div><div class=\"sub-stat\">現在と同じ月額です</div>"}else{const increaseYear=Math.abs(diffYear);const increaseMonth=Math.abs(diffMonth);outEl.innerHTML="<div>年間増加額：+"+increaseYear.toLocaleString()+"円</div><div class=\"sub-stat\">+"+increaseMonth.toLocaleString()+"円/mo</div>"}}catch(err){console.error(err)}}
+    function calc(){try{const m=Math.max(0,Number(document.getElementById("monthly").value)||0);const a=Math.max(0,Number(document.getElementById("after").value)||0);const diffMonth=m-a;const diffYear=diffMonth*12;const diffFiveYear=diffYear*5;const outEl=document.getElementById("out");const adviceListEl=document.getElementById("adviceList");if(diffMonth>0){outEl.innerHTML="<div>年間削減額："+diffYear.toLocaleString()+"円</div><div class=\"sub-stat\">月額削減："+diffMonth.toLocaleString()+"円 ／ 5年間約"+diffFiveYear.toLocaleString()+"円</div>";const halfYearInvest=Math.round(diffYear*0.5);const halfYearReserve=diffYear-halfYearInvest;adviceListEl.innerHTML="<li><strong>月額"+diffMonth.toLocaleString()+"円:</strong> "+halfYearInvest.toLocaleString()+"円を投資・自己投資に、"+halfYearReserve.toLocaleString()+"円を生活防衛資金や予備費に分けるのがおすすめです。</li><li><strong>5年間累計：</strong> "+diffFiveYear.toLocaleString()+"円.</li>"}else if(diffMonth===0){outEl.innerHTML="<div>年間削減額：0円</div><div class=\"sub-stat\">現在と同じ月額です</div>"}else{const increaseYear=Math.abs(diffYear);const nsTitle=document.getElementById("nextStepTitle");const nsDesc=document.getElementById("nextStepDesc");if(nsTitle&&nsDesc){if(diffMonth>=15000){nsTitle.textContent="月"+diffMonth.toLocaleString()+"円削減のチャンス！固定費を項目別に分解しよう";nsDesc.textContent="通信費・ネット回線・保険の3つを分けるだけで、無理なく目標額に近づけます。";}else if(diffMonth>=7000){nsTitle.textContent="年間"+diffYear.toLocaleString()+"円浮く見込み！次は項目別の優先順位をチェック";nsDesc.textContent="スマホ・光回線・サブスクのどこから手をつけるべきか7項目で比較できます。";}else{nsTitle.textContent="まずは通信費・サブスクから！7項目別の詳細診断はこちら";nsDesc.textContent="スマホ・光回線・光熱費など7項目に分けて見直し余地をチェックできます。";}}const increaseMonth=Math.abs(diffMonth);outEl.innerHTML="<div>年間増加額：+"+increaseYear.toLocaleString()+"円</div><div class=\"sub-stat\">+"+increaseMonth.toLocaleString()+"円/mo</div>"}}catch(err){console.error(err)}}
   </script>
 </body>
 </html>
