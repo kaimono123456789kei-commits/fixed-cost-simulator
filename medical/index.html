@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>医療費控除・セルフメディケーション税制シミュレーター（無料概算）</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Inter", sans-serif;
+      max-width: 680px;
+      margin: 24px auto;
+      padding: 0 16px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+    }
+    .nav-pill.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 8px 0;
+      color: #0f172a;
+    }
+    p {
+      font-size: 14px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.6;
+    }
+    .preset-label {
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .preset-btn {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background: #bae6fd;
+      color: #0c4a6e;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 14px;
+      color: #0f172a;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    button.main-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: #0284c7;
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.main-btn:hover {
+      background: #0369a1;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 16px;
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0369a1;
+    }
+    .sub-stat {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .advice-box {
+      margin-top: 16px;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+    .advice-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 8px 0;
+    }
+    .advice-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.65;
+    }
+    .note-box {
+      margin-top: 18px;
+      padding: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: #78350f;
+      line-height: 1.65;
+    }
+    .guide-section {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .guide-section h2 {
+      font-size: 17px;
+      margin: 0 0 10px 0;
+      color: #0f172a;
+    }
+    .guide-section p, .guide-section li {
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.7;
+    }
+    .guide-section ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar" aria-label="シミュレーター切り替え">
+    <a href="../" class="nav-pill">固定費削減診断</a>
+    <a href="../detail/" class="nav-pill">7項目別・詳細試算</a>
+    <a href="../furusato/" class="nav-pill">ふるさと納税上限試算</a>
+    <a href="./" class="nav-pill active">医療費控除試算</a>
+  </nav>
+
+  <div class="card">
+    <h1>医療費控除・セルフメディケーション税制シミュレーター</h1>
+    <p>1年間の医療費（家族合算・通院交通費など）と保険金などの補填額、年収目安を入力すると、確定申告で戻る税金（所得税還付＋住民税減額）の目安を計算します。</p>
+
+    <div class="preset-label">モデルケースから選ぶ（ワンタップで試算）</div>
+    <div class="preset-group">
+      <button type="button" class="preset-btn" onclick="applyMedicalPreset(180000, 0, 500, 0)">通院・歯科（18万・補填なし）</button>
+      <button type="button" class="preset-btn" onclick="applyMedicalPreset(450000, 200000, 600, 0)">入院・出産（45万・補填20万）</button>
+      <button type="button" class="preset-btn" onclick="applyMedicalPreset(60000, 0, 450, 36000)">市販薬中心（医療費6万・OTC薬3.6万）</button>
+    </div>
+
+    <label for="medTotal">1年間の医療費合計（家族合算・円）</label>
+    <input id="medTotal" type="number" value="180000" min="0" step="1000" />
+
+    <label for="medReimbursed">保険金・高額療養費・出産育児一時金などの補填額（円）</label>
+    <input id="medReimbursed" type="number" value="0" min="0" step="1000" />
+
+    <label for="medIncomeMan">ご自身の給与収入（年収・万円）</label>
+    <input id="medIncomeMan" type="number" value="500" min="100" max="5000" step="10" />
+
+    <label for="otcTotal">うち対象市販薬（スイッチOTC医薬品）の購入額（円・任意）</label>
+    <input id="otcTotal" type="number" value="0" min="0" step="1000" />
+
+    <button type="button" class="main-btn" onclick="calcMedical()">控除額と還付・減税目安を計算する</button>
+
+    <div class="result" id="medOut">
+      <div>還付・減税の合計目安：約16,000円</div>
+      <div class="sub-stat" id="medSub">医療費控除額：80,000円（所得税還付 約8,000円＋住民税減額 約8,000円）</div>
+    </div>
+
+    <div class="advice-box">
+      <div class="advice-title">診断結果のポイント・有利な制度の判定</div>
+      <ul class="advice-list" id="medAdvice">
+        <li><strong>通常の医療費控除が有利です：</strong>実質医療費が基準額（原則10万円）を超えているため、確定申告で医療費控除を適用できます。</li>
+        <li><strong>通院交通費も合算OK：</strong>電車・バスなどの公共交通機関の通院費や、治療目的の市販薬代も対象に含められます（レシート・メモ保管が必須）。</li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <strong>※試算の前提とご注意：</strong>本ツールは給与所得者を基準とした<strong>概算シミュレーター</strong>です。実際の還付・減税額は各種所得控除（配偶者・扶養・住宅ローン等）や復興特別所得税により前後します。なお、通常の医療費控除とセルフメディケーション税制は<strong>どちらか一方のみ選択</strong>となります。
+    </div>
+
+    <article class="guide-section">
+      <h2>医療費控除で見落としやすい対象項目チェック</h2>
+      <ul>
+        <li><strong>生計を一にする家族分を合算：</strong>共働きや離れて暮らす仕送り中の家族の医療費も、まとめて1人（通常は所得が高い方）から申告できます。</li>
+        <li><strong>セルフメディケーション税制（1.2万円超）：</strong>年間医療費が10万円に届かない年でも、対象マーク付きの市販薬が年12,000円を超えている場合は特例を使える可能性があります。</li>
+      </ul>
+    </article>
+  </div>
+
+  <script>
+    function applyMedicalPreset(total, reimbursed, income, otc) {
+      document.getElementById("medTotal").value = total;
+      document.getElementById("medReimbursed").value = reimbursed;
+      document.getElementById("medIncomeMan").value = income;
+      document.getElementById("otcTotal").value = otc;
+      calcMedical();
+    }
+
+    function estimateIncomeTaxRate(incomeMan) {
+      if (incomeMan <= 330) return 0.05;
+      if (incomeMan <= 650) return 0.10;
+      if (incomeMan <= 1050) return 0.20;
+      if (incomeMan <= 1350) return 0.23;
+      return 0.33;
+    }
+
+    function calcMedical() {
+      const total = Math.max(0, Number(document.getElementById("medTotal").value) || 0);
+      const reimbursed = Math.max(0, Number(document.getElementById("medReimbursed").value) || 0);
+      const incomeMan = Math.max(0, Number(document.getElementById("medIncomeMan").value) || 0);
+      const otc = Math.max(0, Number(document.getElementById("otcTotal").value) || 0);
+
+      // 総所得金額等200万円未満の判定（給与収入約311.6万円未満が目安）
+      const gross = incomeMan * 10000;
+      let totalIncome = gross;
+      if (gross <= 1625000) totalIncome = Math.max(0, gross - 550000);
+      else if (gross <= 1800000) totalIncome = gross * 0.6 + 100000;
+      else if (gross <= 3600000) totalIncome = gross * 0.7 - 80000;
+      else if (gross <= 6600000) totalIncome = gross * 0.8 - 440000;
+      else if (gross <= 8500000) totalIncome = gross * 0.9 - 1100000;
+      else totalIncome = gross - 1950000;
+
+      const threshold = totalIncome < 2000000 ? Math.floor(totalIncome * 0.05) : 100000;
+      const netMed = Math.max(0, total - reimbursed);
+      const normalDed = Math.min(2000000, Math.max(0, netMed - threshold));
+      const otcDed = Math.min(88000, Math.max(0, otc - 12000));
+
+      const useOtc = otcDed > normalDed;
+      const activeDed = useOtc ? otcDed : normalDed;
+      const activeLabel = useOtc ? "セルフメディケーション税制" : "通常の医療費控除";
+
+      const taxRate = estimateIncomeTaxRate(incomeMan);
+      const incomeRefund = Math.round(activeDed * taxRate);
+      const residentSave = Math.round(activeDed * 0.10);
+      const totalSave = incomeRefund + residentSave;
+
+      document.getElementById("medOut").innerHTML =
+        `<div>還付・減税の合計目安：約${totalSave.toLocaleString()}円</div>` +
+        `<div class="sub-stat">${activeLabel} 控除額：${activeDed.toLocaleString()}円（所得税還付 約${incomeRefund.toLocaleString()}円＋住民税減額 約${residentSave.toLocaleString()}円）</div>`;
+
+      if (activeDed === 0) {
+        document.getElementById("medAdvice").innerHTML =
+          `<li><strong>現在は基準額以下です：</strong>実質医療費（${netMed.toLocaleString()}円）が基準額（${threshold.toLocaleString()}円）以下のため、今回は控除対象外となります。</li>` +
+          `<li><strong>年末までの合算チェック：</strong>1月〜12月の家族全員分の病院・薬局・通院交通費、または対象市販薬（年12,000円超）を合算すると対象になる場合があります。</li>`;
+      } else if (useOtc) {
+        document.getElementById("medAdvice").innerHTML =
+          `<li><strong>セルフメディケーション税制が有利です：</strong>医療費全体では基準額（${threshold.toLocaleString()}円）に届きませんが、対象市販薬の購入額から<strong>${otcDed.toLocaleString()}円</strong>の控除が受けられます。</li>` +
+          `<li><strong>適用条件のメモ：</strong>健康診断・予防接種・メタボ健診のいずれかを受けていることが条件になります。</li>`;
+      } else {
+        document.getElementById("medAdvice").innerHTML =
+          `<li><strong>通常の医療費控除が有利です：</strong>実質医療費（${netMed.toLocaleString()}円）から基準額（${threshold.toLocaleString()}円）を差し引いた<strong>${normalDed.toLocaleString()}円</strong>が所得から控除されます。</li>` +
+          `<li><strong>ふるさと納税との併用注意：</strong>医療費控除を確定申告すると、ふるさと納税のワンストップ特例は無効になるため、確定申告書に寄付金控除もあわせて記載してください。</li>`;
+      }
+    }
+
+    calcMedical();
+  </script>
+</body>
+</html>
