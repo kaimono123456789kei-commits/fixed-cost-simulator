@@ -154,10 +154,18 @@
     }
     .site-footer{margin-top:24px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#64748b;line-height:1.7}.site-footer p{font-size:12.5px;color:#64748b;margin:0 0 8px 0;line-height:1.7}.site-footer p:last-child{margin-bottom:0}
 .promo-card{margin-top:24px;padding:18px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px}.promo-badge{display:inline-block;font-size:11px;font-weight:700;color:#0369a1;background:#e0f2fe;padding:3px 8px;border-radius:999px;margin-bottom:8px}.promo-title{font-size:16px;font-weight:800;color:#0f172a;margin:0 0 8px 0}.promo-banner-wrap{margin-top:12px;text-align:center}.promo-banner-wrap img{max-width:100%;height:auto;border-radius:6px}.promo-note{margin-top:10px;font-size:12px;color:#64748b}
+      .nav-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .nav-pill { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; }
+    .nav-pill.active { background: #0284c7; border-color: #0284c7; color: #ffffff; }
   </style>
   <meta name="google-site-verification" content="Syk39VtApMtLtJeIYIQwxgLtjhQ802O3fX2sfOrVhRM" />
 </head>
 <body>
+  <nav class="nav-bar" aria-label="シミュレーター切り替え">
+    <a href="./" class="nav-pill active">固定費削減診断</a>
+    <a href="./detail/" class="nav-pill">7項目別・詳細試算</a>
+    <a href="./furusato/" class="nav-pill">ふるさと納税上限試算</a>
+  </nav>
   <div class="card">
     <h1>固定費・サブスク年間コスト診断</h1>
     <p>毎月の固定費と削減目安を入力すると、年間削減額とおすすめの活用プランを計算します。</p>
