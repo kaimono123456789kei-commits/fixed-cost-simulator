@@ -29,8 +29,20 @@
     </script>
     <script type="module" crossorigin src="./assets/index-BbTxVNxm.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CPpV6RSr.css">
-  </head>
+    <style>
+    .nav-bar { display: flex; gap: 8px; max-width: 960px; margin: 16px auto 0; padding: 0 16px; flex-wrap: wrap; }
+    .nav-pill { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; }
+    .nav-pill.active { background: #0284c7; border-color: #0284c7; color: #ffffff; }
+  </style>
+</head>
   <body>
+  <nav class="nav-bar" aria-label="シミュレーター切り替え">
+    <a href="../" class="nav-pill">固定費削減診断</a>
+    <a href="./" class="nav-pill active">7項目別・詳細試算</a>
+    <a href="../furusato/" class="nav-pill">ふるさと納税上限試算</a>
+    <a href="../medical/" class="nav-pill">医療費控除試算</a>
+  </nav>
+
     <div id="root"></div>
   <!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "87230be65d47446e8afb67fb872339b7"}'></script><!-- Cloudflare Pages Analytics --><div id="a8-pr"></div><script src="./a8.js"></script></body>
 </html>
