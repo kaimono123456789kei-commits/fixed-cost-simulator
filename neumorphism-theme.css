@@ -179,3 +179,96 @@ button.main-btn:active,
   margin: 14px auto !important;
   max-width: 928px !important;
 }
+
+/* =========================================================
+   Detail Page (/detail/) Deep Neumorphism Override
+   ========================================================= */
+#root > div,
+#root main,
+#root section,
+#root article {
+  background-color: transparent !important;
+}
+
+/* 7-item cards & inner panels inside #root */
+#root div[class*="bg-white"],
+#root div[class*="shadow"],
+#root div[class*="border-slate"],
+#root div[class*="border-gray"] {
+  background-color: var(--nm-surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--nm-shadow-out) !important;
+}
+
+/* Avoid double heavy shadow on tiny inner boxes */
+#root div[class*="bg-slate-50"],
+#root div[class*="bg-gray-50"] {
+  background-color: var(--nm-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--nm-shadow-in) !important;
+}
+
+/* Top emerald banner in /detail/ -> Soft Neumorphic Card with Teal Accent */
+#root header[class*="bg-emerald"],
+#root div[class*="bg-emerald-9"],
+#root div[class*="bg-emerald-8"],
+#root div[class*="from-emerald"] {
+  background: var(--nm-surface) !important;
+  color: var(--nm-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-left: 6px solid var(--nm-accent) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--nm-shadow-out) !important;
+}
+
+#root header[class*="bg-emerald"] *,
+#root div[class*="bg-emerald-9"] *,
+#root div[class*="bg-emerald-8"] *,
+#root div[class*="from-emerald"] * {
+  color: var(--nm-text) !important;
+}
+
+/* Info notice box (light blue box) */
+#root div[class*="bg-sky-50"],
+#root div[class*="bg-blue-50"] {
+  background-color: var(--nm-bg) !important;
+  border: 1px solid rgba(15, 118, 110, 0.22) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--nm-shadow-sm) !important;
+  color: var(--nm-text) !important;
+}
+
+/* Action buttons inside /detail/ */
+#root button {
+  border-radius: 14px !important;
+  font-weight: 700 !important;
+  transition: all 0.15s ease !important;
+}
+
+#root button[class*="bg-emerald"],
+#root button[class*="bg-teal"],
+#root button[class*="bg-sky"],
+#root button[class*="bg-blue"] {
+  background: linear-gradient(145deg, #0d9488, #0f766e) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 4px 4px 10px rgba(15, 118, 110, 0.24), -3px -3px 8px #ffffff !important;
+}
+
+#root button[class*="bg-red"],
+#root button[class*="bg-rose"] {
+  background: linear-gradient(145deg, #ef4444, #dc2626) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 4px 4px 10px rgba(220, 38, 38, 0.22), -3px -3px 8px #ffffff !important;
+}
+
+#root button[class*="bg-slate"],
+#root button[class*="bg-gray"] {
+  background: var(--nm-surface) !important;
+  color: var(--nm-muted) !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow: var(--nm-shadow-sm) !important;
+}
