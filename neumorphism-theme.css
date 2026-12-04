@@ -1,0 +1,181 @@
+/* =========================================================
+   Hybrid Neumorphism Unified Theme (Soft & High-Contrast)
+   ========================================================= */
+:root {
+  --nm-bg: #eef2f6;
+  --nm-surface: #eef2f6;
+  --nm-text: #1e293b;
+  --nm-muted: #475569;
+  --nm-accent: #0f766e;
+  --nm-accent-hover: #115e59;
+  --nm-accent-soft: #ccfbf1;
+  --nm-shadow-out: 8px 8px 18px #d1d9e6, -8px -8px 18px #ffffff;
+  --nm-shadow-sm: 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff;
+  --nm-shadow-in: inset 4px 4px 9px #d1d9e6, inset -4px -4px 9px #ffffff;
+}
+
+html, body {
+  background-color: var(--nm-bg) !important;
+  color: var(--nm-text) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Inter", sans-serif !important;
+}
+
+/* Unified Neumorphic Navigation Bar */
+.nav-bar {
+  display: flex !important;
+  gap: 10px !important;
+  margin-bottom: 20px !important;
+  flex-wrap: wrap !important;
+}
+
+.nav-pill {
+  padding: 9px 15px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  background: var(--nm-surface) !important;
+  color: var(--nm-muted) !important;
+  box-shadow: var(--nm-shadow-sm) !important;
+  transition: all 0.18s ease !important;
+}
+
+.nav-pill:hover {
+  color: var(--nm-accent) !important;
+  transform: translateY(-1px);
+}
+
+.nav-pill.active {
+  background: linear-gradient(145deg, #0d9488, #0f766e) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 4px 4px 12px rgba(15, 118, 110, 0.28), -3px -3px 8px #ffffff !important;
+}
+
+/* Neumorphic Floating Cards */
+.card,
+.advice-box,
+.guide-section {
+  background: var(--nm-surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--nm-shadow-out) !important;
+}
+
+.advice-box {
+  padding: 18px !important;
+  margin-top: 20px !important;
+  border-radius: 18px !important;
+  box-shadow: var(--nm-shadow-sm) !important;
+}
+
+.guide-section {
+  padding: 20px !important;
+  margin-top: 24px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.75) !important;
+}
+
+/* Preset Pill Buttons (Soft Raised) */
+.preset-btn {
+  background: var(--nm-surface) !important;
+  color: var(--nm-accent) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 14px !important;
+  padding: 9px 14px !important;
+  box-shadow: var(--nm-shadow-sm) !important;
+  transition: all 0.15s ease !important;
+}
+
+.preset-btn:hover,
+.preset-btn:active {
+  box-shadow: var(--nm-shadow-in) !important;
+  color: var(--nm-accent-hover) !important;
+}
+
+/* Recessed (Inset) Input Fields & Selects */
+input[type="number"],
+input[type="text"],
+select {
+  background: var(--nm-bg) !important;
+  color: var(--nm-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 14px !important;
+  padding: 13px 14px !important;
+  box-shadow: var(--nm-shadow-in) !important;
+  outline: none !important;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus {
+  border-color: rgba(15, 118, 110, 0.45) !important;
+}
+
+/* Primary Action Button (High Contrast Accent + Soft Elevation) */
+button.main-btn,
+.card > button:not(.preset-btn) {
+  background: linear-gradient(145deg, #0d9488, #0f766e) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 16px !important;
+  padding: 15px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  box-shadow: 6px 6px 14px rgba(15, 118, 110, 0.25), -5px -5px 12px #ffffff !important;
+  transition: all 0.16s ease !important;
+}
+
+button.main-btn:hover,
+.card > button:not(.preset-btn):hover {
+  background: linear-gradient(145deg, #0f766e, #115e59) !important;
+  transform: translateY(-1px);
+}
+
+button.main-btn:active,
+.card > button:not(.preset-btn):active {
+  transform: translateY(1px);
+}
+
+/* Result Panel (Soft Inset Highlight) */
+.result {
+  background: var(--nm-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-left: 5px solid var(--nm-accent) !important;
+  border-radius: 18px !important;
+  color: var(--nm-accent) !important;
+  box-shadow: var(--nm-shadow-in) !important;
+}
+
+/* Note / Disclaimer Box */
+.note-box {
+  background: var(--nm-bg) !important;
+  border: 1px solid rgba(245, 158, 11, 0.35) !important;
+  border-radius: 16px !important;
+  color: #78350f !important;
+  box-shadow: var(--nm-shadow-sm) !important;
+}
+
+/* Detail Page (/detail/) Harmonization */
+#root header,
+#root section,
+#root .bg-white,
+#root [class*="rounded-"] {
+  border-radius: 20px !important;
+}
+
+#root .bg-white {
+  background-color: var(--nm-surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow: var(--nm-shadow-out) !important;
+}
+
+#root header[class*="bg-emerald"],
+#root div[class*="bg-emerald-9"],
+#root div[class*="from-emerald"] {
+  background: linear-gradient(145deg, #0d9488, #0f766e) !important;
+  border-radius: 22px !important;
+  box-shadow: 8px 8px 18px rgba(15, 118, 110, 0.22), -6px -6px 16px #ffffff !important;
+  margin: 14px auto !important;
+  max-width: 928px !important;
+}
