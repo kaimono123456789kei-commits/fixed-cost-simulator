@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NISA・積立投資シミュレーター｜将来の資産総額・運用益をかんたん試算</title>
+  <link rel="stylesheet" href="../neumorphism-theme.css?v=5" />
+  <style>
+    :root { --bg:#eef2f7; --card:#eef2f7; --text:#1e293b; --muted:#64748b; --accent:#2563eb; --accent-2:#059669; --shadow-light:#ffffff; --shadow-dark:#cbd5e1; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:sans-serif; background:var(--bg); color:var(--text); line-height:1.7; padding:16px 14px 48px; }
+    .container { max-width:680px; margin:0 auto; }
+    .card { background:var(--card); border-radius:22px; padding:22px 20px; margin-bottom:20px; box-shadow:8px 8px 18px var(--shadow-dark),-8px -8px 18px var(--shadow-light); }
+    .badge { display:inline-block; font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:999px; background:rgba(37,99,235,0.1); color:var(--accent); margin-bottom:8px; }
+    h1 { font-size:1.42rem; margin:4px 0 8px; }
+    .lead { font-size:0.9rem; color:var(--muted); margin:0; }
+    .preset-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    .preset-btn { border:none; border-radius:999px; padding:8px 14px; font-size:0.82rem; font-weight:700; background:var(--card); color:var(--text); cursor:pointer; box-shadow:4px 4px 10px var(--shadow-dark),-4px -4px 10px var(--shadow-light); }
+    .field { margin-bottom:18px; }
+    .field-header { display:flex; justify-content:space-between; margin-bottom:6px; }
+    .field-label { font-size:0.92rem; font-weight:700; }
+    .field-val { font-size:1.15rem; font-weight:800; color:var(--accent); }
+    input[type="range"] { width:100%; accent-color:var(--accent); }
+    .range-ticks { display:flex; justify-content:space-between; font-size:0.74rem; color:var(--muted); }
+    .result-hero { border-radius:18px; padding:18px 16px; text-align:center; box-shadow:inset 5px 5px 12px var(--shadow-dark),inset -5px -5px 12px var(--shadow-light); margin-bottom:16px; }
+    .result-total { font-size:2rem; font-weight:800; color:var(--accent); margin:4px 0; }
+    .result-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:18px; }
+    .stat-box { border-radius:14px; padding:12px 8px; text-align:center; box-shadow:4px 4px 10px var(--shadow-dark),-4px -4px 10px var(--shadow-light); }
+    .stat-label { font-size:0.72rem; color:var(--muted); display:block; }
+    .stat-num { font-size:0.96rem; font-weight:800; }
+    .stat-num.green { color:var(--accent-2); }
+    .bar-track { height:18px; border-radius:999px; overflow:hidden; display:flex; background:#dbeafe; }
+    .bar-principal { background:#3b82f6; height:100%; }
+    .bar-profit { background:#10b981; height:100%; }
+    .bar-legend { display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted); margin-top:6px; }
+    .mini-bars { display:flex; align-items:flex-end; gap:6px; height:120px; padding-top:8px; }
+    .mini-col { flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end; }
+    .mini-stack { width:100%; max-width:28px; border-radius:6px 6px 2px 2px; overflow:hidden; display:flex; flex-direction:column-reverse; }
+    .mini-p { background:#3b82f6; }
+    .mini-g { background:#10b981; }
+    .mini-yr { font-size:0.68rem; color:var(--muted); margin-top:4px; }
+    .cta-btn { display:inline-block; width:100%; max-width:440px; padding:14px 18px; border-radius:14px; font-weight:700; text-decoration:none; background:#2563eb; color:#fff; text-align:center; }
+    .nav-links { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:10px; }
+    .nav-pill { font-size:0.8rem; text-decoration:none; color:var(--text); padding:7px 14px; border-radius:999px; box-shadow:4px 4px 9px var(--shadow-dark),-4px -4px 9px var(--shadow-light); }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <span class="badge">新NISA・長期資産形成対応</span>
+      <h1>NISA・積立投資シミュレーター</h1>
+      <p class="lead">毎月の積立額・想定利回り・積立年数から将来の資産総額と非課税メリットを試算できます。</p>
+    </section>
+    <section class="card">
+      <div class="preset-row">
+        <button type="button" class="preset-btn" onclick="applyPreset(10000,5,20)">月1万円・堅実</button>
+        <button type="button" class="preset-btn" onclick="applyPreset(30000,5,20)">月3万円・王道</button>
+        <button type="button" class="preset-btn" onclick="applyPreset(50000,6,25)">月5万円・積極</button>
+        <button type="button" class="preset-btn" onclick="applyPreset(100000,5,15)">月10万円・最短枠</button>
+      </div>
+      <div class="field">
+        <div class="field-header"><label class="field-label" for="monthlyInput">毎月の積立金額</label><span class="field-val" id="monthlyLabel">30,000円</span></div>
+        <input type="range" id="monthlyInput" min="1000" max="300000" step="1000" value="30000" />
+        <div class="range-ticks"><span>1,000円</span><span>15万円</span><span>30万円</span></div>
+      </div>
+      <div class="field">
+        <div class="field-header"><label class="field-label" for="rateInput">想定利回り（年率）</label><span class="field-val" id="rateLabel">5.0%</span></div>
+        <input type="range" id="rateInput" min="1" max="12" step="0.5" value="5.0" />
+        <div class="range-ticks"><span>1%</span><span>5%（目安）</span><span>12%</span></div>
+      </div>
+      <div class="field">
+        <div class="field-header"><label class="field-label" for="yearsInput">積立期間（年数）</label><span class="field-val" id="yearsLabel">20年</span></div>
+        <input type="range" id="yearsInput" min="1" max="40" step="1" value="20" />
+        <div class="range-ticks"><span>1年</span><span>20年</span><span>40年</span></div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="result-hero">
+        <div style="font-size:0.82rem;color:var(--muted);font-weight:700;" id="resultHeadline">20年後の将来資産総額（目安）</div>
+        <div class="result-total" id="totalAmount">1,233万円</div>
+        <div style="font-size:0.82rem;color:var(--accent-2);font-weight:700;" id="taxSaveNote">NISAなら運用益の税金 約104万円 がまるごと非課税！</div>
+      </div>
+      <div class="result-grid">
+        <div class="stat-box"><span class="stat-label">積立元本</span><span class="stat-num" id="principalAmount">720万円</span></div>
+        <div class="stat-box"><span class="stat-label">運用益</span><span class="stat-num green" id="profitAmount">+513万円</span></div>
+        <div class="stat-box"><span class="stat-label">元本比</span><span class="stat-num" id="multipleRatio">1.71倍</span></div>
+      </div>
+      <div class="bar-track"><div class="bar-principal" id="barPrincipal" style="width:58%;"></div><div class="bar-profit" id="barProfit" style="width:42%;"></div></div>
+      <div class="bar-legend"><span>元本 <strong id="pctPrincipal">58%</strong></span><span>運用益 <strong id="pctProfit">42%</strong></span></div>
+      <div class="mini-bars" id="miniBars"></div>
+    </section>
+    <section class="card" id="nisaActionGuide">
+      <span style="font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,0.06);">PR・次のステップ</span>
+      <h2 style="font-size:1.15rem;margin:10px 0;">新NISAを始めるならネット証券がおすすめ</h2>
+      <p style="font-size:0.92rem;">固定費削減で浮いた月1万〜3万円を新NISAの積立に回すだけで、10〜20年後の資産額が大きく変わります。口座開設はスマホで最短5分・維持費0円です。</p>
+      <div style="text-align:center;margin:14px 0 4px;">
+        <a href="#a8-nisa-link" rel="nofollow sponsored" class="cta-btn">新NISAにおすすめのネット証券を比較する ＞</a>
+        <p style="font-size:0.74rem;color:var(--muted);margin:8px 0 0;">※上記リンクにはアフィリエイト広告（PR）が含まれます。</p>
+      </div>
+    </section>
+    <section class="card" id="nisaExplanation">
+      <h2 style="font-size:1.15rem;margin:0 0 10px;">新NISAの仕組みとよくある質問（FAQ）</h2>
+      <p style="font-size:0.9rem;">通常の証券口座では運用益に20.315%の税金がかかりますが、新NISAなら生涯1,800万円の投資枠まで運用益がずっと非課税です。全世界株式やS&amp;P500などのインデックス投資では年率3〜5%を目安に長期積立するケースが一般的です。</p>
+      <p style="font-size:0.9rem;"><strong>Q. 途中で引き出せますか？</strong><br>A. はい、いつでも売却・引き出し可能で、売却した元本枠は翌年以降に復活します。</p>
+    </section>
+    <footer style="text-align:center;font-size:0.8rem;color:var(--muted);">
+      <div class="nav-links">
+        <a href="../index.html" class="nav-pill">固定費削減</a>
+        <a href="../furusato/index.html" class="nav-pill">ふるさと納税</a>
+        <a href="../medical/index.html" class="nav-pill">医療費控除</a>
+      </div>
+    </footer>
+  </main>
+  <script>
+    const mIn=document.getElementById('monthlyInput'),rIn=document.getElementById('rateInput'),yIn=document.getElementById('yearsInput');
+    const fmt=y=>Math.round(y/10000).toLocaleString('ja-JP')+'万円';
+    function applyPreset(m,r,y){mIn.value=m;rIn.value=r;yIn.value=y;calc();}
+    function calc(){
+      const m=+mIn.value,r=+rIn.value,y=+yIn.value,mr=r/100/12;let bal=0,snaps=[];
+      document.getElementById('monthlyLabel').textContent=m.toLocaleString('ja-JP')+'円';
+      document.getElementById('rateLabel').textContent=r.toFixed(1)+'%';
+      document.getElementById('yearsLabel').textContent=y+'年';
+      document.getElementById('resultHeadline').textContent=y+'年後の将来資産総額（目安）';
+      for(let i=1;i<=y;i++){for(let j=0;j<12;j++)bal=(bal+m)*(1+mr);snaps.push({y:i,p:m*12*i,t:bal});}
+      const p=m*12*y,g=Math.max(0,bal-p);
+      document.getElementById('totalAmount').textContent=fmt(bal);
+      document.getElementById('principalAmount').textContent=fmt(p);
+      document.getElementById('profitAmount').textContent='+'+fmt(g);
+      document.getElementById('multipleRatio').textContent=(p>0?bal/p:1).toFixed(2)+'倍';
+      document.getElementById('taxSaveNote').textContent='NISAなら運用益の税金 約'+fmt(g*0.20315)+' がまるごと非課税！';
+      const pp=bal>0?Math.round(p/bal*100):100;
+      document.getElementById('barPrincipal').style.width=pp+'%';document.getElementById('barProfit').style.width=(100-pp)+'%';
+      document.getElementById('pctPrincipal').textContent=pp+'%';document.getElementById('pctProfit').textContent=(100-pp)+'%';
+      const mb=document.getElementById('miniBars');mb.innerHTML='';const st=Math.max(1,Math.ceil(y/8));
+      snaps.filter((_,i)=>(i+1)%st===0||i===y-1).forEach(it=>{
+        const th=Math.max(8,Math.round(it.t/(bal||1)*96)),ph=Math.round(it.p/it.t*th);
+        mb.innerHTML+=`<div class="mini-col"><div class="mini-stack" style="height:${th}px;"><div class="mini-p" style="height:${ph}px;"></div><div class="mini-g" style="height:${Math.max(0,th-ph)}px;"></div></div><span class="mini-yr">${it.y}年</span></div>`;
+      });
+    }
+    [mIn,rIn,yIn].forEach(e=>e.addEventListener('input',calc));window.addEventListener('DOMContentLoaded',calc);
+  </script>
+</body>
+</html>
