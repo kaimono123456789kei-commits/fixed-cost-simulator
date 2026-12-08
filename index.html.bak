@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>家計・節税シミュレーター｜固定費・NISA・ふるさと納税・医療費控除をかんたん試算</title>
+  <meta name="description" content="固定費削減・新NISA積立・ふるさと納税上限額・医療費控除の還付金をスマホでかんたん試算できる無料家計シミュレーター集です。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+JP:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="neumorphism-theme.css?v=6" />
+  <style>
+    :root { --bg:#eef2f7; --card:#eef2f7; --primary:#2563eb; --primary-dark:#1d4ed8; --text:#1e293b; --muted:#64748b; --shadow-light:#ffffff; --shadow-dark:#cbd5e1; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter','Noto+Sans+JP',sans-serif; background:var(--bg); color:var(--text); line-height:1.7; padding:16px 14px 48px; }
+    .portal-wrap { max-width:640px; margin:0 auto; }
+    .portal-hero { background:var(--card); border-radius:24px; padding:32px 20px 28px; text-align:center; margin-bottom:22px; box-shadow:8px 8px 18px var(--shadow-dark),-8px -8px 18px var(--shadow-light); }
+    .portal-badge { display:inline-block; font-size:0.78rem; font-weight:700; color:var(--primary); background:rgba(37,99,235,0.1); padding:5px 14px; border-radius:999px; margin-bottom:12px; }
+    .portal-hero h1 { font-size:1.82rem; font-weight:800; line-height:1.38; margin:0 0 12px; letter-spacing:0.02em; color:var(--text); }
+    .portal-hero p { font-size:0.94rem; font-weight:500; color:var(--muted); max-width:520px; margin:0 auto; line-height:1.75; }
+    .menu-list { display:flex; flex-direction:column; gap:16px; }
+    .sim-tab-btn { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:68px; padding:16px 18px; border-radius:18px; border:1.5px solid rgba(255,255,255,0.7); background:var(--card); color:var(--text); text-decoration:none; font-size:1.05rem; font-weight:800; box-shadow:6px 6px 14px var(--shadow-dark),-6px -6px 14px var(--shadow-light); transition:transform 0.12s ease,box-shadow 0.15s ease; }
+    .sim-tab-btn:hover,.sim-tab-btn:active { transform:translateY(-1px); box-shadow:inset 4px 4px 9px var(--shadow-dark),inset -4px -4px 9px var(--shadow-light); }
+    .sim-tab-btn .tab-title { color:var(--primary); }
+    .sim-tab-btn.featured { background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#ffffff; border:none; box-shadow:6px 6px 16px rgba(37,99,235,0.28),-4px -4px 12px var(--shadow-light); }
+    .sim-tab-btn.featured .tab-title,.sim-tab-btn.featured .tab-arrow { color:#ffffff; }
+    .tab-label-group { display:flex; flex-direction:column; text-align:left; gap:3px; min-width:0; }
+    .tab-title { font-size:clamp(0.95rem,4.1vw,1.12rem); font-weight:800; white-space:nowrap; line-height:1.3; }
+    .tab-sub { font-size:clamp(0.72rem,3.1vw,0.8rem); font-weight:600; opacity:0.82; white-space:nowrap; line-height:1.35; }
+    .tab-arrow { font-size:1.1rem; font-weight:800; margin-left:8px; flex-shrink:0; color:var(--primary); }
+    .quick-card { background:var(--card); border-radius:22px; padding:24px 18px; margin-top:26px; box-shadow:8px 8px 18px var(--shadow-dark),-8px -8px 18px var(--shadow-light); }
+    .quick-card h2 { font-size:1.2rem; margin:0 0 8px; color:var(--text); }
+    .quick-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:13px 0; border-bottom:1px solid rgba(148,163,184,0.25); font-size:0.94rem; font-weight:700; }
+    .quick-row label { white-space:nowrap; }
+    .quick-input-wrap { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; flex-shrink:0; }
+    .unit-badge { font-size:0.82rem; font-weight:700; color:var(--primary); white-space:nowrap; }
+    .quick-row input { width:78px; padding:8px 8px; font-size:1rem; font-weight:800; text-align:right; border:none; border-radius:12px; background:var(--card); color:var(--text); box-shadow:inset 3px 3px 7px var(--shadow-dark),inset -3px -3px 7px var(--shadow-light); }
+    .quick-result { margin-top:18px; padding:18px 14px; border-radius:18px; background:var(--card); box-shadow:inset 5px 5px 12px var(--shadow-dark),inset -5px -5px 12px var(--shadow-light); text-align:center; }
+    .quick-result strong { display:block; font-size:1.85rem; line-height:1.25; margin:4px 0; color:var(--primary); }
+    .quick-sub-save { font-size:0.92rem; font-weight:700; color:var(--text); white-space:nowrap; }
+    .quick-cta { display:inline-block; width:100%; padding:14px 12px; border-radius:14px; background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#ffffff; font-weight:800; font-size:clamp(0.86rem,3.7vw,0.96rem); white-space:nowrap; text-decoration:none; box-shadow:0 6px 16px rgba(37,99,235,0.28); }
+    @media (max-width:480px) { .portal-hero h1 { font-size:1.62rem; } .portal-hero p { font-size:0.9rem; } .sim-tab-btn { padding:14px 14px; min-height:64px; } .quick-row { font-size:0.88rem; } .quick-row input { width:70px; font-size:0.94rem; } .unit-badge { font-size:0.76rem; } }
+  </style>
+</head>

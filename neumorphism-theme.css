@@ -6,8 +6,8 @@
   --nm-surface: #eef2f6;
   --nm-text: #1e293b;
   --nm-muted: #475569;
-  --nm-accent: #0f766e;
-  --nm-accent-hover: #115e59;
+  --nm-accent: #2563eb;
+  --nm-accent-hover: #2563eb;
   --nm-accent-soft: #ccfbf1;
   --nm-shadow-out: 8px 8px 18px #d1d9e6, -8px -8px 18px #ffffff;
   --nm-shadow-sm: 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff;
@@ -47,10 +47,10 @@ html, body {
 }
 
 .nav-pill.active {
-  background: linear-gradient(145deg, #0d9488, #0f766e) !important;
+  background: linear-gradient(145deg, #2563eb, #2563eb) !important;
   color: #ffffff !important;
   border-color: transparent !important;
-  box-shadow: 4px 4px 12px rgba(15, 118, 110, 0.28), -3px -3px 8px #ffffff !important;
+  box-shadow: 4px 4px 12px rgba(37, 99, 235, 0.28), -3px -3px 8px #ffffff !important;
 }
 
 /* Neumorphic Floating Cards */
@@ -109,26 +109,26 @@ select {
 input[type="number"]:focus,
 input[type="text"]:focus,
 select:focus {
-  border-color: rgba(15, 118, 110, 0.45) !important;
+  border-color: rgba(37, 99, 235, 0.45) !important;
 }
 
 /* Primary Action Button (High Contrast Accent + Soft Elevation) */
 button.main-btn,
 .card > button:not(.preset-btn) {
-  background: linear-gradient(145deg, #0d9488, #0f766e) !important;
+  background: linear-gradient(145deg, #2563eb, #2563eb) !important;
   color: #ffffff !important;
   border: none !important;
   border-radius: 16px !important;
   padding: 15px !important;
   font-size: 15px !important;
   font-weight: 700 !important;
-  box-shadow: 6px 6px 14px rgba(15, 118, 110, 0.25), -5px -5px 12px #ffffff !important;
+  box-shadow: 6px 6px 14px rgba(37, 99, 235, 0.25), -5px -5px 12px #ffffff !important;
   transition: all 0.16s ease !important;
 }
 
 button.main-btn:hover,
 .card > button:not(.preset-btn):hover {
-  background: linear-gradient(145deg, #0f766e, #115e59) !important;
+  background: linear-gradient(145deg, #2563eb, #2563eb) !important;
   transform: translateY(-1px);
 }
 
@@ -173,9 +173,9 @@ button.main-btn:active,
 #root header[class*="bg-emerald"],
 #root div[class*="bg-emerald-9"],
 #root div[class*="from-emerald"] {
-  background: linear-gradient(145deg, #0d9488, #0f766e) !important;
+  background: linear-gradient(145deg, #2563eb, #2563eb) !important;
   border-radius: 22px !important;
-  box-shadow: 8px 8px 18px rgba(15, 118, 110, 0.22), -6px -6px 16px #ffffff !important;
+  box-shadow: 8px 8px 18px rgba(37, 99, 235, 0.22), -6px -6px 16px #ffffff !important;
   margin: 14px auto !important;
   max-width: 928px !important;
 }
@@ -234,7 +234,7 @@ button.main-btn:active,
 #root div[class*="bg-sky-50"],
 #root div[class*="bg-blue-50"] {
   background-color: var(--nm-bg) !important;
-  border: 1px solid rgba(15, 118, 110, 0.22) !important;
+  border: 1px solid rgba(37, 99, 235, 0.22) !important;
   border-radius: 16px !important;
   box-shadow: var(--nm-shadow-sm) !important;
   color: var(--nm-text) !important;
@@ -251,10 +251,10 @@ button.main-btn:active,
 #root button[class*="bg-teal"],
 #root button[class*="bg-sky"],
 #root button[class*="bg-blue"] {
-  background: linear-gradient(145deg, #0d9488, #0f766e) !important;
+  background: linear-gradient(145deg, #2563eb, #2563eb) !important;
   color: #ffffff !important;
   border: none !important;
-  box-shadow: 4px 4px 10px rgba(15, 118, 110, 0.24), -3px -3px 8px #ffffff !important;
+  box-shadow: 4px 4px 10px rgba(37, 99, 235, 0.24), -3px -3px 8px #ffffff !important;
 }
 
 #root button[class*="bg-red"],
@@ -355,4 +355,39 @@ button.main-btn:active,
   border: 1px solid rgba(255, 255, 255, 0.7) !important;
   border-radius: 14px !important;
   box-shadow: var(--nm-shadow-in) !important;
+}
+
+/* === 全ページ共通 ピル型ナビタブ＆ブルー配色統一 === */
+:root {
+  --accent: #2563eb !important;
+  --primary: #2563eb !important;
+  --theme-color: #2563eb !important;
+}
+.top-pill-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 680px;
+  margin: 6px auto 18px;
+  padding: 0 10px;
+}
+.pill-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+  color: #1e293b !important;
+  background: #eef2f7 !important;
+  box-shadow: 4px 4px 10px #cbd5e1, -4px -4px 10px #ffffff;
+}
+.pill-tab.active {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: #ffffff !important;
+  box-shadow: 4px 4px 12px rgba(37, 99, 235, 0.3), -3px -3px 8px #ffffff;
 }

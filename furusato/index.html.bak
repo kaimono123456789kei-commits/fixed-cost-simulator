@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ふるさと納税 寄付上限額シミュレーター（無料概算）</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Inter", sans-serif;
+      max-width: 680px;
+      margin: 24px auto;
+      padding: 0 16px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+    }
+    .nav-pill.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 8px 0;
+      color: #0f172a;
+    }
+    p {
+      font-size: 14px;
+      color: #475569;
+      margin: 0 0 12px 0;
+      line-height: 1.6;
+    }
+    .preset-label {
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .preset-btn {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background: #bae6fd;
+      color: #0c4a6e;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 14px;
+      color: #0f172a;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    button.main-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: #0284c7;
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.main-btn:hover {
+      background: #0369a1;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 16px;
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0369a1;
+    }
+    .sub-stat {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .advice-box {
+      margin-top: 16px;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+    .advice-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 8px 0;
+    }
+    .advice-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.65;
+    }
+    .guide-section {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .guide-section h2 {
+      font-size: 17px;
+      margin: 0 0 10px 0;
+      color: #0f172a;
+    }
+    .guide-section p, .guide-section li {
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.7;
+    }
+    .guide-section ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    .note-box {
+      margin-top: 18px;
+      padding: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: #78350f;
+      line-height: 1.65;
+    }
+  </style>
+  <link rel="stylesheet" href="../neumorphism-theme.css?v=4" />
+</head>
+<body>
+  <nav class="nav-bar" aria-label="シミュレーター切り替え">
+    <a href="../" class="nav-pill">固定費削減診断</a>
+    <a href="../detail/" class="nav-pill">7項目別・詳細試算</a>
+    <a href="./" class="nav-pill active">ふるさと納税上限試算</a>
+    <a href="../medical/" class="nav-pill">医療費控除試算</a>
+  </nav>
+
+  <div class="card">
+    <h1>ふるさと納税 寄付上限額シミュレーター</h1>
+    <p>給与収入（年収）と家族構成、今年の寄付済み額を入力すると、自己負担2,000円で寄付できる年間上限目安と残り枠を計算します。</p>
+
+    <div class="preset-label">モデルケースから選ぶ（ワンタップで試算）</div>
+    <div class="preset-group">
+      <button type="button" class="preset-btn" onclick="applyFurusatoPreset(400, 'single', 0)">年収400万・独身</button>
+      <button type="button" class="preset-btn" onclick="applyFurusatoPreset(550, 'spouse', 15000)">年収550万・配偶者控除あり</button>
+      <button type="button" class="preset-btn" onclick="applyFurusatoPreset(700, 'spouse_child1', 30000)">年収700万・配偶者＋高校生1人</button>
+      <button type="button" class="preset-btn" onclick="applyFurusatoPreset(900, 'single', 50000)">年収900万・独身/共働き</button>
+    </div>
+
+    <label for="incomeMan">給与収入（年収・万円）</label>
+    <input id="incomeMan" type="number" value="500" min="100" max="5000" step="10" />
+
+    <label for="familyType">家族構成（扶養状況）</label>
+    <select id="familyType">
+      <option value="single">独身・共働き（配偶者控除・扶養なし）</option>
+      <option value="spouse">夫婦（配偶者控除あり・子なし）</option>
+      <option value="child1">共働き＋高校生（16〜18歳）1人</option>
+      <option value="spouse_child1">夫婦（配偶者控除あり）＋高校生1人</option>
+      <option value="univ1">共働き＋大学生（19〜22歳）1人</option>
+      <option value="spouse_univ1">夫婦（配偶者控除あり）＋大学生1人</option>
+    </select>
+
+    <label for="otherDeduction">iDeCo・生命保険料などの年間控除額（万円・任意）</label>
+    <input id="otherDeduction" type="number" value="0" min="0" max="500" step="1" />
+
+    <label for="donated">今年の寄付済み金額（円・任意）</label>
+    <input id="donated" type="number" value="0" min="0" step="1000" />
+
+    <button type="button" class="main-btn" onclick="calcFurusato()">上限目安と残り枠を計算する</button>
+
+    <div class="result" id="furusatoOut">
+      <div>年間寄付上限の目安：約61,000円</div>
+      <div class="sub-stat" id="furusatoSub">残り寄付可能枠：約61,000円（自己負担 2,000円目安）</div>
+    </div>
+
+    <div class="advice-box">
+      <div class="advice-title">シミュレーション結果の活用ポイント</div>
+      <ul class="advice-list" id="furusatoAdvice">
+        <li><strong>余裕を持った寄付が安心：</strong>実際の税額は社会保険料や各種控除で前後するため、上限目安の8〜9割程度に収めると自己負担オーバーを防ぎやすくなります。</li>
+        <li><strong>ワンストップ特例制度の活用：</strong>寄付先が年間5自治体以内かつ確定申告が不要な給与所得者であれば、申請書提出のみで手続きできます。</li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <strong>※試算の前提とご注意：</strong>本ツールは一般的な給与所得者（社会保険料率約15%想定）を基準とした<strong>概算シミュレーター</strong>です。住宅ローン控除、医療費控除、副業・株式譲渡所得などがある場合は上限額が変動します。正確な金額は総務省の案内や税理士・各自治体の確認ページをご参照ください。
+    </div>
+
+    <article class="guide-section">
+      <h2>固定費見直しとあわせて家計の余力を最大化しよう</h2>
+      <p>ふるさと納税は「本来納める税金の先払い＋実質2,000円で日用品や食料品を受け取れる制度」です。毎月の固定費削減と組み合わせることで、手元に残るお金をさらに増やせます。</p>
+      <ul>
+        <li><strong>日用品・お米・定期便の置き換え：</strong>トイレットペーパーやティッシュ、お米などの生活必需品を返礼品にすると、毎月の食費・日用品費の削減につながります。</li>
+        <li><strong>浮いた固定費で無理なく寄付：</strong>固定費見直しで月5,000円（年6万円）削減できれば、家計の負担感なく上限枠を活用しやすくなります。</li>
+      </ul>
+    </article>
+  </div>
+
+  <script>
+    function applyFurusatoPreset(income, family, donatedVal) {
+      document.getElementById("incomeMan").value = income;
+      document.getElementById("familyType").value = family;
+      document.getElementById("donated").value = donatedVal;
+      calcFurusato();
+    }
+
+    function calcSalaryDeduction(yen) {
+      if (yen <= 1625000) return 550000;
+      if (yen <= 1800000) return yen * 0.4 - 100000;
+      if (yen <= 3600000) return yen * 0.3 + 80000;
+      if (yen <= 6600000) return yen * 0.2 + 440000;
+      if (yen <= 8500000) return yen * 0.1 + 1100000;
+      return 1950000;
+    }
+
+    function getIncomeTaxRate(taxableIncome) {
+      if (taxableIncome <= 1950000) return 0.05;
+      if (taxableIncome <= 3300000) return 0.10;
+      if (taxableIncome <= 6950000) return 0.20;
+      if (taxableIncome <= 9000000) return 0.23;
+      if (taxableIncome <= 18000000) return 0.33;
+      if (taxableIncome <= 40000000) return 0.40;
+      return 0.45;
+    }
+
+    function calcFurusato() {
+      const incomeMan = Math.max(0, Number(document.getElementById("incomeMan").value) || 0);
+      const family = document.getElementById("familyType").value;
+      const otherMan = Math.max(0, Number(document.getElementById("otherDeduction").value) || 0);
+      const donated = Math.max(0, Number(document.getElementById("donated").value) || 0);
+
+      const gross = incomeMan * 10000;
+      const salaryDed = calcSalaryDeduction(gross);
+      const socialIns = gross * 0.15;
+      const otherDed = otherMan * 10000;
+
+      // 所得税用と住民税用の基礎控除・人的控除
+      let incHuman = 480000;
+      let resHuman = 430000;
+      if (family === "spouse") { incHuman += 380000; resHuman += 330000; }
+      else if (family === "child1") { incHuman += 380000; resHuman += 330000; }
+      else if (family === "spouse_child1") { incHuman += 760000; resHuman += 660000; }
+      else if (family === "univ1") { incHuman += 630000; resHuman += 450000; }
+      else if (family === "spouse_univ1") { incHuman += 1010000; resHuman += 780000; }
+
+      const taxableInc = Math.max(0, gross - salaryDed - socialIns - otherDed - incHuman);
+      const taxableRes = Math.max(0, gross - salaryDed - socialIns - otherDed - resHuman);
+
+      const residentTaxIncomePart = taxableRes * 0.10;
+      const taxRate = getIncomeTaxRate(taxableInc);
+      const denom = 0.90 - (taxRate * 1.021);
+
+      let limit = 0;
+      if (residentTaxIncomePart > 0 && denom > 0) {
+        limit = Math.floor(((residentTaxIncomePart * 0.20) / denom + 2000) / 1000) * 1000;
+      }
+
+      const remaining = Math.max(0, limit - donated);
+      const safeTarget = Math.floor((limit * 0.85) / 1000) * 1000;
+
+      document.getElementById("furusatoOut").innerHTML =
+        `<div>年間寄付上限の目安：約${limit.toLocaleString()}円</div>` +
+        `<div class="sub-stat">残り寄付可能枠：約${remaining.toLocaleString()}円（寄付済み ${donated.toLocaleString()}円）</div>`;
+
+      document.getElementById("furusatoAdvice").innerHTML =
+        `<li><strong>安全圏の目安（約85%）：</strong>約<strong>${safeTarget.toLocaleString()}円</strong>までなら、控除の誤差があっても自己負担2,000円に収まりやすい水準です。</li>` +
+        `<li><strong>ワンストップ特例制度：</strong>寄付先が年間5自治体以内・確定申告不要なら、翌年1月10日必着の申請書提出だけで完了します。</li>`;
+    }
+
+    calcFurusato();
+  </script>
+</body>
+</html>
