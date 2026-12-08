@@ -3,234 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>固定費・サブスク年間コスト診断</title>
+  <title>家計・節税シミュレーター｜固定費・NISA・ふるさと納税・医療費控除をかんたん試算</title>
+  <meta name="description" content="固定費削減・新NISA積立・ふるさと納税上限額・医療費控除の還付金をスマホでかんたん試算できる無料家計シミュレーター集です。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+JP:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="neumorphism-theme.css?v=6" />
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Inter", sans-serif;
-      max-width: 680px;
-      margin: 24px auto;
-      padding: 0 16px;
-      background: #f8fafc;
-      color: #0f172a;
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    h1 {
-      font-size: 20px;
-      margin: 0 0 8px 0;
-      color: #0f172a;
-    }
-    p {
-      font-size: 14px;
-      color: #475569;
-      margin: 0 0 12px 0;
-      line-height: 1.6;
-    }
-    .preset-label {
-      margin-top: 14px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #334155;
-    }
-    .preset-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-    .preset-btn {
-      width: auto;
-      margin-top: 0;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .preset-btn:hover {
-      background: #bae6fd;
-      color: #0c4a6e;
-    }
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      margin-top: 14px;
-      color: #0f172a;
-    }
-    input {
-      width: 100%;
-      padding: 12px;
-      margin-top: 6px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 16px;
-      box-sizing: border-box;
-      background: #ffffff;
-      color: #0f172a;
-    }
-    button.main-btn {
-      width: 100%;
-      margin-top: 20px;
-      padding: 14px;
-      background: #0284c7;
-      color: #ffffff;
-      border: 0;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button.main-btn:hover {
-      background: #0369a1;
-    }
-    .result {
-      margin-top: 20px;
-      padding: 16px;
-      background: #f0f9ff;
-      border-left: 4px solid #0284c7;
-      border-radius: 8px;
-      font-size: 18px;
-      font-weight: 800;
-      color: #0369a1;
-    }
-    .sub-stat {
-      margin-top: 6px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #0f172a;
-    }
-    .advice-box {
-      margin-top: 16px;
-      padding: 16px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-    }
-    .advice-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #0f172a;
-      margin: 0 0 8px 0;
-    }
-    .advice-list {
-      margin: 0;
-      padding-left: 20px;
-      font-size: 14px;
-      color: #334155;
-      line-height: 1.65;
-    }
-    .guide-section {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid #e2e8f0;
-    }
-    .guide-section h2 {
-      font-size: 17px;
-      margin: 0 0 10px 0;
-      color: #0f172a;
-    }
-    .guide-section h3 {
-      font-size: 15px;
-      margin: 16px 0 6px 0;
-      color: #0369a1;
-    }
-    .guide-section p, .guide-section li {
-      font-size: 14px;
-      color: #334155;
-      line-height: 1.7;
-    }
-    .guide-section ul {
-      margin: 6px 0 0 0;
-      padding-left: 20px;
-    }
-    .site-footer{margin-top:24px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#64748b;line-height:1.7}.site-footer p{font-size:12.5px;color:#64748b;margin:0 0 8px 0;line-height:1.7}.site-footer p:last-child{margin-bottom:0}
-.promo-card{margin-top:24px;padding:18px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px}.promo-badge{display:inline-block;font-size:11px;font-weight:700;color:#0369a1;background:#e0f2fe;padding:3px 8px;border-radius:999px;margin-bottom:8px}.promo-title{font-size:16px;font-weight:800;color:#0f172a;margin:0 0 8px 0}.promo-banner-wrap{margin-top:12px;text-align:center}.promo-banner-wrap img{max-width:100%;height:auto;border-radius:6px}.promo-note{margin-top:10px;font-size:12px;color:#64748b}
-      .nav-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .nav-pill { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; }
-    .nav-pill.active { background: #0284c7; border-color: #0284c7; color: #ffffff; }
+    :root { --bg:#eef2f7; --card:#eef2f7; --primary:#2563eb; --primary-dark:#1d4ed8; --text:#1e293b; --muted:#64748b; --shadow-light:#ffffff; --shadow-dark:#cbd5e1; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter','Noto+Sans+JP',sans-serif; background:var(--bg); color:var(--text); line-height:1.7; padding:16px 14px 48px; }
+    .portal-wrap { max-width:640px; margin:0 auto; }
+    .portal-hero { background:var(--card); border-radius:24px; padding:32px 20px 28px; text-align:center; margin-bottom:22px; box-shadow:8px 8px 18px var(--shadow-dark),-8px -8px 18px var(--shadow-light); }
+    .portal-badge { display:inline-block; font-size:0.78rem; font-weight:700; color:var(--primary); background:rgba(37,99,235,0.1); padding:5px 14px; border-radius:999px; margin-bottom:12px; }
+    .portal-hero h1 { font-size:1.82rem; font-weight:800; line-height:1.38; margin:0 0 12px; letter-spacing:0.02em; color:var(--text); }
+    .portal-hero p { font-size:0.94rem; font-weight:500; color:var(--muted); max-width:520px; margin:0 auto; line-height:1.75; }
+    .menu-list { display:flex; flex-direction:column; gap:16px; }
+    .sim-tab-btn { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:68px; padding:16px 18px; border-radius:18px; border:1.5px solid rgba(255,255,255,0.7); background:var(--card); color:var(--text); text-decoration:none; font-size:1.05rem; font-weight:800; box-shadow:6px 6px 14px var(--shadow-dark),-6px -6px 14px var(--shadow-light); transition:transform 0.12s ease,box-shadow 0.15s ease; }
+    .sim-tab-btn:hover,.sim-tab-btn:active { transform:translateY(-1px); box-shadow:inset 4px 4px 9px var(--shadow-dark),inset -4px -4px 9px var(--shadow-light); }
+    .sim-tab-btn .tab-title { color:var(--primary); }
+    .sim-tab-btn.featured { background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#ffffff; border:none; box-shadow:6px 6px 16px rgba(37,99,235,0.28),-4px -4px 12px var(--shadow-light); }
+    .sim-tab-btn.featured .tab-title,.sim-tab-btn.featured .tab-arrow { color:#ffffff; }
+    .tab-label-group { display:flex; flex-direction:column; text-align:left; gap:3px; min-width:0; }
+    .tab-title { font-size:clamp(0.95rem,4.1vw,1.12rem); font-weight:800; white-space:nowrap; line-height:1.3; }
+    .tab-sub { font-size:clamp(0.72rem,3.1vw,0.8rem); font-weight:600; opacity:0.82; white-space:nowrap; line-height:1.35; }
+    .tab-arrow { font-size:1.1rem; font-weight:800; margin-left:8px; flex-shrink:0; color:var(--primary); }
+    .quick-card { background:var(--card); border-radius:22px; padding:24px 18px; margin-top:26px; box-shadow:8px 8px 18px var(--shadow-dark),-8px -8px 18px var(--shadow-light); }
+    .quick-card h2 { font-size:1.2rem; margin:0 0 8px; color:var(--text); }
+    .quick-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:13px 0; border-bottom:1px solid rgba(148,163,184,0.25); font-size:0.94rem; font-weight:700; }
+    .quick-row label { white-space:nowrap; }
+    .quick-input-wrap { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; flex-shrink:0; }
+    .unit-badge { font-size:0.82rem; font-weight:700; color:var(--primary); white-space:nowrap; }
+    .quick-row input { width:78px; padding:8px 8px; font-size:1rem; font-weight:800; text-align:right; border:none; border-radius:12px; background:var(--card); color:var(--text); box-shadow:inset 3px 3px 7px var(--shadow-dark),inset -3px -3px 7px var(--shadow-light); }
+    .quick-result { margin-top:18px; padding:18px 14px; border-radius:18px; background:var(--card); box-shadow:inset 5px 5px 12px var(--shadow-dark),inset -5px -5px 12px var(--shadow-light); text-align:center; }
+    .quick-result strong { display:block; font-size:1.85rem; line-height:1.25; margin:4px 0; color:var(--primary); }
+    .quick-sub-save { font-size:0.92rem; font-weight:700; color:var(--text); white-space:nowrap; }
+    .quick-cta { display:inline-block; width:100%; padding:14px 12px; border-radius:14px; background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#ffffff; font-weight:800; font-size:clamp(0.86rem,3.7vw,0.96rem); white-space:nowrap; text-decoration:none; box-shadow:0 6px 16px rgba(37,99,235,0.28); }
+    @media (max-width:480px) { .portal-hero h1 { font-size:1.62rem; } .portal-hero p { font-size:0.9rem; } .sim-tab-btn { padding:14px 14px; min-height:64px; } .quick-row { font-size:0.88rem; } .quick-row input { width:70px; font-size:0.94rem; } .unit-badge { font-size:0.76rem; } }
   </style>
-  <meta name="google-site-verification" content="Syk39VtApMtLtJeIYIQwxgLtjhQ802O3fX2sfOrVhRM" />
-  <link rel="stylesheet" href="./neumorphism-theme.css?v=4" />
 </head>
 <body>
-  <nav class="nav-bar" aria-label="シミュレーター切り替え">
-    <a href="./" class="nav-pill active">固定費削減診断</a>
-    <a href="./detail/" class="nav-pill">7項目別・詳細試算</a>
-    <a href="./furusato/" class="nav-pill">ふるさと納税上限試算</a>
-    <a href="./medical/" class="nav-pill">医療費控除試算</a>
-  </nav>
-  <div class="card">
-    <h1>固定費・サブスク年間コスト診断</h1>
-    <p>毎月の固定費と削減目安を入力すると、年間削減額とおすすめの活用プランを計算します。</p>
-
-    <div class="preset-label">暮らし方・テーマ別プリセット（ワンタップで試算）</div>
-    <div class="preset-group">
-      <button type="button" class="preset-btn" onclick="applyPreset(22000, 13500)">ひとり暮らし目安（2.2万→1.35万）</button>
-      <button type="button" class="preset-btn" onclick="applyPreset(38000, 24000)">2人暮らし目安（3.8万→2.4万）</button>
-      <button type="button" class="preset-btn" onclick="applyPreset(55000, 36000)">ファミリー目安（5.5万→3.6万）</button>
-      <button type="button" class="preset-btn" onclick="applyPreset(15000, 9000)">サブスク整理（1.5万→9千円）</button>
-      <button type="button" class="preset-btn" onclick="applyPreset(12000, 4500)">格安SIM乗り換え（1.2万→4.5千円）</button>
-    </div>
-    <label for="monthly">現在の月額合計（円）</label>
-    <input id="monthly" type="number" value="15000" min="0" />
-
-    <label for="after">見直し後の想定月額（円）</label>
-    <input id="after" type="number" value="9000" min="0" />
-
-    <button type="button" class="main-btn" onclick="calc()">シミュレーションする</button>
-
-    <div class="result" id="out">
-      <div>年間削減額：72,000円</div>
-      <div class="sub-stat" id="subOut">月額削減：6,000円 ／ 5年間で約360,000円の余裕が生まれます</div>
-    </div>
-
-    <div class="advice-box" id="adviceBox">
-      <div class="advice-title">浮いたお金の活用提案</div>
-      <ul class="advice-list" id="adviceList">
-        <li><strong>毎月6,000円の積立活用：</strong>新NISAや高金利口座へ回すことで、無理なく資産形成の土台を作れます。</li>
-        <li><strong>3年・5年スパンの威力：</strong>年間72,000円の削減は3年で216,000円、5年で360,000円に相当します。</li>
-        <li><strong>まずは「使っていないサブスク」1〜2件から：</strong>通信プランや動画・AIツールなど、直近1ヶ月使わなかったものから解約・見直しを検討しましょう。</li>
-      </ul>
-    </div>
-
-    <style>.dl{margin-top:18px;padding:16px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px}.dl a{display:inline-block;margin-top:10px;padding:10px 16px;background:#059669;color:#fff;text-decoration:none;font-size:13px;font-weight:700;border-radius:8px}</style><div class="dl"><strong id="nextStepTitle">次のステップ：あなたの家計で一番削れる項目を特定する</strong><p id="nextStepDesc" style="margin:6px 0 0;font-size:13px;color:#065f46">スマホ・光回線・保険・光熱費など7項目に分けて、どこから見直すと一番効果が高いか試算できます。</p><a href="./detail/">7項目別の詳細シミュレーターで診断する →</a></div><article class="guide-section">
-      <h2>固定費・サブスク見直しの解説</h2>
-      <p>固定費は一度見直しが完了すると、その後は手間をかけずに毎月の支出が減り続ける「効果が最も大きい家計改善ポイント」です。特にサブスクリプションや通信費は、少額でも積み重なると年間数万円〜十数万円の差になります。</p>
-
-      <h3>1. 見直しを進めやすい3つのチェック視点</h3>
-      <ul>
-        <li><strong>利用頻度の棚卸し：</strong>「いつか使うかも」と残している動画・音楽・クラウド・AIツールは、まず1ヶ月停止して困るか試すのがおすすめです。</li>
-        <li><strong>プランの適正化：</strong>ギガ容量や上位プランを契約したままになっていないか確認し、実際の利用量に合ったプランへ切り替えます。</li>
-        <li><strong>重複サービスの整理：</strong>似た機能を持つサービスを複数契約している場合、メインで使う1つに絞るだけでも削減効果が出やすくなります。</li>
-      </ul>
-
-      <h3>2. 削減できたお金をムダにしないコツ</h3>
-      <p>固定費が下がって口座残高が増えると、なんとなく普段の買い物に使ってしまい「いつの間にか消えていた」となりがちです。見直しと同時に、削減できた月額分を別口座への自動振替や積立設定に回すルールを作ると、削減成果を確実に手元に残せます。</p>
-
-      <h3>3. よくある質問（FAQ）</h3>
-      <ul>
-        <li><strong>Q. まずは何から手を付けるべき？：</strong>解約・変更がワンクリックで済む動画配信・音楽・AIツールなど、毎月の手間がかからない固定費から始めるのがおすすめです。</li>
-        <li><strong>Q. 年払いと月払いはどちらがお得？：</strong>1年以上確実に使うサービスは年払い割引（実質1〜2ヶ月分お得）が有利ですが、まずは月払いで利用頻度を確認してから切り替えると失敗しにくくなります。</li>
-      </ul>
-    </article>
-    </article>
-    <section class="promo-card" aria-label="Internet review"><span class="promo-badge">[PR] おてがる光</span><h2 class="promo-title">ネット回線の月額・契約期間も見直してみませんか？</h2><p>毎月の固定費の中でも大きな割合を占めるインターネット回線は、現在の月額料金や契約期間の縛りを確認するだけでも見直しのきっかけになります。</p><div class="promo-banner-wrap"><a href="https://px.a8.net/svt/ejp?a8mat=4BGVY6+C9ROEY+4SHG+5ZMCH" rel="nofollow"><img border="0" width="300" height="250" alt="Otegaru Hikari" src="https://www24.a8.net/svt/bgt?aid=261128382742&wid=002&eno=01&mid=s00000022354001006000&mc=1"></a><img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BGVY6+C9ROEY+4SHG+5ZMCH" alt=""></div><div class="promo-note">※料金・キャンペーン条件・契約綋りなどの最新情報は、リンク先の公式案内をご確認ください。</div></section>
-<section class="promo-box" style="margin-top:16px;"><div class="promo-badge">[PR] おすすめ光回線</div><h3>特典・キャンペーン重視で光回線を見直す</h3><p>現在の月額料金や乗り換え特典を比較して、固定費を下げられるかチェックしてみましょう。</p><div class="promo-banner-wrap"><a href="https://px.a8.net/svt/ejp?a8mat=4BGVY6+5YC3BU+1QFI+35A59T" rel="nofollow"><img border="0" width="300" height="250" alt="GMO Tokutoku BB Hikari" src="https://www21.a8.net/svt/bgt?aid=261128382360&wid=002&eno=01&mid=s00000008091019027000&mc=1"></a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGVY6+5YC3BU+1QFI+35A59T" alt=""></div><div class="promo-note">※料金・キャンペーン条件・適用条件などの最新情報は、リンク先の公式案内をご確認ください。</div></section>
+  <div class="portal-wrap">
+  <header class="portal-hero">
+    <span class="portal-badge">無料・登録不要・スマホ対応</span>
+    <h1>家計・節税<br>シミュレーション</h1>
+    <p>毎月の固定費や節税・資産形成で、<br>将来いくらお得になるか試算しましょう。</p>
+  </header>
+  <main class="portal-menu-wrap">
+    <nav class="menu-list" aria-label="シミュレーター一覧">
+      <a href="#quick-fixed" class="sim-tab-btn">
+        <span class="tab-label-group"><span class="tab-title">固定費削減シミュレーション</span><span class="tab-sub">スマホ・光回線・サブスクの見直し額を試算</span></span>
+        <span class="tab-arrow">＞</span>
+      </a>
+      <a href="detail/index.html" class="sim-tab-btn">
+        <span class="tab-label-group"><span class="tab-title">詳細版・固定費診断シミュレーション</span><span class="tab-sub">項目別に10年後の節約効果を詳しく試算</span></span>
+        <span class="tab-arrow">＞</span>
+      </a>
+      <a href="nisa/index.html" class="sim-tab-btn featured">
+        <span class="tab-label-group"><span class="tab-title">新NISA・積立投資シミュレーション</span><span class="tab-sub">毎月の積立から将来資産と非課税額を試算</span></span>
+        <span class="tab-arrow">＞</span>
+      </a>
+      <a href="furusato/index.html" class="sim-tab-btn">
+        <span class="tab-label-group"><span class="tab-title">ふるさと納税 上限額シミュレーション</span><span class="tab-sub">年収と家族構成から寄付上限の目安を試算</span></span>
+        <span class="tab-arrow">＞</span>
+      </a>
+      <a href="medical/index.html" class="sim-tab-btn">
+        <span class="tab-label-group"><span class="tab-title">医療費控除 還付金シミュレーション</span><span class="tab-sub">年間医療費から確定申告の還付目安を試算</span></span>
+        <span class="tab-arrow">＞</span>
+      </a>
+    </nav>
+    <section class="quick-card" id="quick-fixed">
+      <h2>かんたん固定費削減チェック</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin:0 0 12px;">毎月どれくらい減らせそうか（削減額）を入力すると、年間・10年累計の節約額がすぐ分かります。</p>
+      <div class="quick-row">
+        <label for="simPhone">スマホ・通信費</label>
+        <span class="quick-input-wrap"><input type="number" id="simPhone" value="4000" min="0" step="500" /><span class="unit-badge">円削減/月</span></span>
+      </div>
+      <div class="quick-row">
+        <label for="simNet">光回線・電気代</label>
+        <span class="quick-input-wrap"><input type="number" id="simNet" value="2000" min="0" step="500" /><span class="unit-badge">円削減/月</span></span>
+      </div>
+      <div class="quick-row" style="border-bottom:none;">
+        <label for="simSub">サブスク・保険</label>
+        <span class="quick-input-wrap"><input type="number" id="simSub" value="3000" min="0" step="500" /><span class="unit-badge">円削減/月</span></span>
+      </div>
+      <div class="quick-result">
+        <div style="font-size:0.88rem;font-weight:700;color:var(--muted);">年間削減額の目安</div>
+        <strong id="yearSave">108,000円</strong>
+        <div class="quick-sub-save">10年間の累計：<span id="tenYearSave" style="color:var(--primary);font-weight:800;">108万円</span> お得</div>
+        <div style="margin-top:14px;"><a href="#a8-fixed-link" rel="nofollow sponsored" class="quick-cta">固定費の見直しサービスを比較する ＞</a></div>
+      </div>
+    </section>
+    <footer style="text-align:center;font-size:0.8rem;color:var(--muted);margin-top:28px;">
+      <p style="margin:0;">※各シミュレーターの試算結果は一般的な目安です。最終的なご判断はご自身の責任で行ってください。</p>
+    </footer>
+  </main>
   </div>
-  <section class="card" id="topGuide" style="margin-top:24px;line-height:1.8;"><span style="font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,0.06);">PR・固定費見直しの第一歩</span><h2 style="font-size:1.15rem;margin:10px 0;">試算した削減額をムダなく実現する3ステップ</h2><p style="font-size:0.92rem;">固定費は一度見直すと翌月から自動で手元にお金が残ります。まずは効果の大きいスマホ・光回線・サブスクから順に見直しましょう。</p><div style="text-align:center;margin:14px 0 6px;"><a href="#a8-fixed-link" rel="nofollow sponsored" style="display:inline-block;width:100%;max-width:420px;padding:13px 18px;border-radius:14px;font-weight:700;text-decoration:none;background:#2563eb;color:#fff;">人気の格安SIM・光回線・見直しサービスを見る ＞</a><p style="font-size:0.75rem;opacity:0.7;margin:6px 0 0;">※上記リンクにはPRが含まれます。</p></div><h3 style="font-size:1rem;margin:16px 0 6px;">固定費削減のコツとFAQ</h3><p style="font-size:0.9rem;">月5,000円の削減で年6万円・10年で60万円の差になります。解約違約金や家族割・光セット割の影響を確認したうえで、スマホ→サブスク→光熱費の順に進めるのがおすすめです。</p></section>
-<script>
-    function applyPreset(monthlyVal, afterVal){try{document.getElementById("monthly").value=monthlyVal;document.getElementById("after").value=afterVal;calc()}catch(err){console.error(err)}}
-    function calc(){try{const m=Math.max(0,Number(document.getElementById("monthly").value)||0);const a=Math.max(0,Number(document.getElementById("after").value)||0);const diffMonth=m-a;const diffYear=diffMonth*12;const diffFiveYear=diffYear*5;const outEl=document.getElementById("out");const adviceListEl=document.getElementById("adviceList");if(diffMonth>0){outEl.innerHTML="<div>年間削減額："+diffYear.toLocaleString()+"円</div><div class=\"sub-stat\">月額削減："+diffMonth.toLocaleString()+"円 ／ 5年間約"+diffFiveYear.toLocaleString()+"円</div>";const halfYearInvest=Math.round(diffYear*0.5);const halfYearReserve=diffYear-halfYearInvest;adviceListEl.innerHTML="<li><strong>月額"+diffMonth.toLocaleString()+"円:</strong> "+halfYearInvest.toLocaleString()+"円を投資・自己投資に、"+halfYearReserve.toLocaleString()+"円を生活防衛資金や予備費に分けるのがおすすめです。</li><li><strong>5年間累計：</strong> "+diffFiveYear.toLocaleString()+"円.</li>"}else if(diffMonth===0){outEl.innerHTML="<div>年間削減額：0円</div><div class=\"sub-stat\">現在と同じ月額です</div>"}else{const increaseYear=Math.abs(diffYear);const nsTitle=document.getElementById("nextStepTitle");const nsDesc=document.getElementById("nextStepDesc");if(nsTitle&&nsDesc){if(diffMonth>=15000){nsTitle.textContent="月"+diffMonth.toLocaleString()+"円削減のチャンス！固定費を項目別に分解しよう";nsDesc.textContent="通信費・ネット回線・保険の3つを分けるだけで、無理なく目標額に近づけます。";}else if(diffMonth>=7000){nsTitle.textContent="年間"+diffYear.toLocaleString()+"円浮く見込み！次は項目別の優先順位をチェック";nsDesc.textContent="スマホ・光回線・サブスクのどこから手をつけるべきか7項目で比較できます。";}else{nsTitle.textContent="まずは通信費・サブスクから！7項目別の詳細診断はこちら";nsDesc.textContent="スマホ・光回線・光熱費など7項目に分けて見直し余地をチェックできます。";}}const increaseMonth=Math.abs(diffMonth);outEl.innerHTML="<div>年間増加額：+"+increaseYear.toLocaleString()+"円</div><div class=\"sub-stat\">+"+increaseMonth.toLocaleString()+"円/mo</div>"}}catch(err){console.error(err)}}
+  <script>
+    const ids=['simPhone','simNet','simSub'];
+    function updateQuick(){const m=ids.reduce((s,id)=>s+Math.abs(Number(document.getElementById(id).value)||0),0),y=m*12;document.getElementById('yearSave').textContent=y.toLocaleString('ja-JP')+'円';document.getElementById('tenYearSave').textContent=Math.round((y*10)/10000).toLocaleString('ja-JP')+'万円';}
+    ids.forEach(id=>document.getElementById(id).addEventListener('input',updateQuick));updateQuick();
   </script>
-<div style="text-align:center;margin:16px auto 24px;max-width:680px;"><a href="nisa/index.html" style="display:inline-block;padding:12px 20px;border-radius:999px;font-size:0.88rem;font-weight:700;text-decoration:none;background:#2563eb;color:#ffffff;">▶ 浮いた固定費を新NISAで積み立てたらいくらになる？（試算する）</a></div>
 </body>
 </html>
