@@ -182,7 +182,83 @@
 </head>
 <body>
   <nav class="nav-bar" aria-label="シミュレーター切り替え">
-    <a href=\"https://px.a8.net/svt/ejp?a8mat=4BINDE+88HWT6+5IMU+5ZEMP\" rel=\"nofollow sponsored\" target=\"_blank\" style=\"display:block;width:100%;box-sizing:border-box;padding:15px 12px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#ffffff !important;font-weight:800;font-size:0.9rem;text-align:center;text-decoration:none !important;margin:6px auto;box-shadow:0 6px 16px rgba(37,99,235,0.28);\">人気のふるさと納税サイトで返礼品を探す ＞</a><div style="font-size:0.76rem;font-weight:700;color:#059669;text-align:center;margin:8px 0 4px;">▲ 最短3分で申し込み完了・スマホからそのまま手続きOK</div>
+    <a href="../" class="nav-pill">固定費削減診断</a>
+    <a href="../detail/" class="nav-pill">7項目別・詳細試算</a>
+    <a href="./" class="nav-pill active">ふるさと納税上限試算</a>
+    <a href="../medical/" class="nav-pill">医療費控除試算</a>
+  </nav>
+
+  <div class="card">
+    <h1>ふるさと納税 寄付上限額シミュレーター</h1>
+    <p>給与収入（年収）と家族構成、今年の寄付済み額を入力すると、自己負担2,000円で寄付できる年間上限目安と残り枠を計算します。</p>
+
+    <div class="preset-label">モデルケースから選ぶ（ワンタップで試算）</div>
+    <div class="preset-group">
+      <button type="button" class="preset-btn" onclick="applyFurusatoPreset(400, 'single', 0)">年収400万・独身</button>
+      <button type="button" class="preset-btn" onclick="applyFurusatoPreset(550, 'spouse', 15000)">年収550万・配偶者控除あり</button>
+      <button type="button" class="preset-btn" onclick="applyFurusatoPreset(700, 'spouse_child1', 30000)">年収700万・配偶者＋高校生1人</button>
+      <button type="button" class="preset-btn" onclick="applyFurusatoPreset(900, 'single', 50000)">年収900万・独身/共働き</button>
+    </div>
+
+    <label for="incomeMan">給与収入（年収・万円）</label>
+    <input id="incomeMan" type="number" value="500" min="100" max="5000" step="10" />
+
+    <label for="familyType">家族構成（扶養状況）</label>
+    <select id="familyType">
+      <option value="single">独身・共働き（配偶者控除・扶養なし）</option>
+      <option value="spouse">夫婦（配偶者控除あり・子なし）</option>
+      <option value="child1">共働き＋高校生（16〜18歳）1人</option>
+      <option value="spouse_child1">夫婦（配偶者控除あり）＋高校生1人</option>
+      <option value="univ1">共働き＋大学生（19〜22歳）1人</option>
+      <option value="spouse_univ1">夫婦（配偶者控除あり）＋大学生1人</option>
+    </select>
+
+    <label for="otherDeduction">iDeCo・生命保険料などの年間控除額（万円・任意）</label>
+    <input id="otherDeduction" type="number" value="0" min="0" max="500" step="1" />
+
+    <label for="donated">今年の寄付済み金額（円・任意）</label>
+    <input id="donated" type="number" value="0" min="0" step="1000" />
+
+    <button type="button" class="main-btn" onclick="calcFurusato()">上限目安と残り枠を計算する</button>
+
+    <div class="result" id="furusatoOut">
+      <div>年間寄付上限の目安：約61,000円</div>
+      <div class="sub-stat" id="furusatoSub">残り寄付可能枠：約61,000円（自己負担 2,000円目安）</div>
+    </div>
+
+    <div class="advice-box">
+      <div class="advice-title">シミュレーション結果の活用ポイント</div>
+      <ul class="advice-list" id="furusatoAdvice">
+        <li><strong>余裕を持った寄付が安心：</strong>実際の税額は社会保険料や各種控除で前後するため、上限目安の8〜9割程度に収めると自己負担オーバーを防ぎやすくなります。</li>
+        <li><strong>ワンストップ特例制度の活用：</strong>寄付先が年間5自治体以内かつ確定申告が不要な給与所得者であれば、申請書提出のみで手続きできます。</li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <strong>※試算の前提とご注意：</strong>本ツールは一般的な給与所得者（社会保険料率約15%想定）を基準とした<strong>概算シミュレーター</strong>です。住宅ローン控除、医療費控除、副業・株式譲渡所得などがある場合は上限額が変動します。正確な金額は総務省の案内や税理士・各自治体の確認ページをご参照ください。
+    </div>
+
+    <article class="guide-section">
+      <h2>固定費見直しとあわせて家計の余力を最大化しよう</h2>
+      <p>ふるさと納税は「本来納める税金の先払い＋実質2,000円で日用品や食料品を受け取れる制度」です。毎月の固定費削減と組み合わせることで、手元に残るお金をさらに増やせます。</p>
+      <ul>
+        <li><strong>日用品・お米・定期便の置き換え：</strong>トイレットペーパーやティッシュ、お米などの生活必需品を返礼品にすると、毎月の食費・日用品費の削減につながります。</li>
+        <li><strong>浮いた固定費で無理なく寄付：</strong>固定費見直しで月5,000円（年6万円）削減できれば、家計の負担感なく上限枠を活用しやすくなります。</li>
+      </ul>
+    </article>
+  </div>
+
+  <section class="card" id="furusatoActionGuide" style="margin-top:24px;line-height:1.8;">
+<span style="font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,0.06);">PR・次のステップ</span>
+<h2 style="font-size:1.15rem;margin:10px 0;">試算した上限枠をムダなく使う「3ステップ」</h2>
+<p style="font-size:0.92rem;">まずは<strong>安全圏（約85%）の範囲内</strong>で日用品や食料品を選ぶと家計の現金支出をそのまま減らせます。</p>
+<ol style="font-size:0.9rem;padding-left:1.3em;">
+<li><strong>返礼品を選ぶ：</strong>お米・日用品・お肉など普段買うものから合計額を調整</li>
+<li><strong>寄付先を5自治体以内に収める：</strong>会社員なら確定申告不要のワンストップ特例が利用可能</li>
+<li><strong>申請書を提出：</strong>翌年1月10日必着（マイナンバーカードならオンライン申請可）</li>
+</ol>
+<div style="text-align:center;margin:16px 0 6px;">
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 10px;"><span style="font-size:0.72rem;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(37,99,235,0.1);color:#1d4ed8;">✓ 自己負担2,000円のみ</span><span style="font-size:0.72rem;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(5,150,105,0.1);color:#047857;">✓ 日用品・食品も豊富</span><span style="font-size:0.72rem;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(37,99,235,0.1);color:#1d4ed8;">✓ ワンストップ特例対応</span></div><a href="https://px.a8.net/svt/ejp?a8mat=4BINDE+88HWT6+5IMU+5ZEMP" rel="nofollow sponsored" target="_blank" style="display:block;width:100%;box-sizing:border-box;padding:15px 12px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#ffffff !important;font-weight:800;font-size:0.9rem;text-align:center;text-decoration:none !important;margin:6px auto;box-shadow:0 6px 16px rgba(37,99,235,0.28);">人気のふるさと納税サイトで返礼品を探す ＞</a><div style="font-size:0.76rem;font-weight:700;color:#059669;text-align:center;margin:8px 0 4px;">▲ 最短3分で申し込み完了・スマホからそのまま手続きOK</div>
 <p style="font-size:0.75rem;opacity:0.7;margin:8px 0 0;">※上記リンクにはアフィリエイト広告（PR）が含まれます。</p>
 </div></section>
 <script>
@@ -258,5 +334,5 @@
 
     calcFurusato();
   </script>
-<div id="share-box" style="display:flex;gap:8px;margin:14px 0 4px;"><button type="button" onclick="copySimRes(this)" style="flex:1;padding:11px 8px;border:none;border-radius:12px;background:#eef2f7;color:#1e293b;font-weight:700;font-size:0.8rem;cursor:pointer;box-shadow:4px 4px 10px #cbd5e1,-4px -4px 10px #ffffff;">📋 結果をコピー(LINE共有)</button><button type="button" onclick="shareSimX()" style="flex:1;padding:11px 8px;border:none;border-radius:12px;background:#0f172a;color:#ffffff;font-weight:700;font-size:0.8rem;cursor:pointer;box-shadow:4px 4px 10px #cbd5e1;">𝕏 結果をポスト</button></div><script>function getSimTxt(){const el=document.querySelector(".result-num,#limitAmount,#resultAmount,[id*=result],[id*=limit]");const v=el?el.textContent.trim():"上限目安";return "【ふるさと納税試算】私の控除上限額の目安は「"+v+"」でした！\n無料でかんたん試算👇\n"+location.href;}function copySimRes(b){navigator.clipboard.writeText(getSimTxt()).then(()=>{const o=b.textContent;b.textContent="✅ コピーしました！";setTimeout(()=>b.textContent=o,2000);});}function shareSimX(){window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(getSimTxt()+" #ふるさと納税 #節税"),"_blank");}</script><section class="card" id="a8-furusato" style="text-align:center;padding:18px 14px;margin:18px 0;"><div style="font-size:0.74rem;font-weight:700;color:#64748b;margin-bottom:10px;">PR・上限額がわかったら返礼品をチェック</div><a href="https://px.a8.net/svt/ejp?a8mat=4BINDE+88HWT6+5IMU+5ZEMP" rel="nofollow sponsored" target="_blank"><img border="0" width="940" height="442" alt="" src="https://www27.a8.net/svt/bgt?aid=261210578498&wid=002&eno=01&mid=s00000025743001005000&mc=1" style="max-width:100%;height:auto;border-radius:12px;"></a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BINDE+88HWT6+5IMU+5ZEMP" alt=""></section></body>
+</body>
 </html>
